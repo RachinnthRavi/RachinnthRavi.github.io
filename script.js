@@ -1,227 +1,197 @@
 /* ==========================================================
-   SITE SETTINGS — edit these
+   SITE SETTINGS
    ========================================================== */
 const SITE = {
-  // Set to true ONLY after Dr Milosevic confirms the microscopy images can be shown publicly.
-  // If false, also leave assets/img/unpublished/ out of the GitHub repo (it's in .gitignore).
+  // Set to true only after Dr Milosevic confirms the microscopy images can be shown publicly.
   showUnpublished: false,
-  // Used for the QR code. Leave empty to use whatever address the site is opened at.
   siteUrl: "https://rachinnth.com",
 };
 
 /* ==========================================================
-   Case study content (cards in the "Work" section)
+   Case study dossiers
    ========================================================== */
 const CASES = {
   cdisc: {
-    tag: "🏆 Winner · CDISC AI Innovation Challenge 2025",
-    title: "From an early idea to a winning product",
+    tag: "1st Place · CDISC AI Innovation Challenge (2025 & 2026)",
+    title: "Consecutive first-place wins at the CDISC AI Innovation Challenge",
     problem:
-      "Clinical data has to be identified and classified against standards before anything downstream (SDTM, analysis, AI) can use it. Doing this by hand is slow, inconsistent and needs scarce experts.",
+      "Clinical data identification and standards alignment sit on the critical path before SDTM mapping, protocol digitization, or downstream analytics can run. Manual curation is slow, variable across studies, and heavily dependent on scarce standards specialists.",
     did: [
-      "Led the team from an abstract idea to a production-quality product for clinical data identification.",
-      "Defined the clinical logic and success criteria, so the AI output could be judged by real domain standards.",
-      "Connected clinical subject-matter expertise with engineering throughout the build.",
+      "Led cross-functional teams across consecutive 1st-place finishes in 2025 and 2026, taking clinical standards problems from early concept to production-grade tools.",
+      "Grounded system architecture in CDISC Biomedical Concepts (BC), USDM structures, and controlled clinical terminologies.",
+      "Defined deterministic clinical validation rules alongside rapid Python prototypes to bridge subject-matter expertise and software execution.",
     ],
     impact:
-      "Won the 2025 CDISC AI Innovation Challenge — recognition from the organisation that sets the industry's clinical data standards.",
-    stack: ["CDISC standards", "LLM / SLM reasoning", "Python", "Clinical ontologies", "Team leadership"],
+      "Recognized two years running with 1st Place by the global consortium governing clinical trial data standards.",
+    stack: ["CDISC Biomedical Concepts", "USDM", "Clinical Data Identification", "LLM / SLM Reasoning", "Python"],
   },
   usdm: {
-    tag: "Protocol digitisation",
-    title: "Clinical protocol → USDM-ready JSON",
+    tag: "Digital Data Flow · USDM",
+    title: "Clinical Protocol to USDM-Ready JSON",
     problem:
-      "Study protocols are long, unstructured documents. Every downstream system re-keys the same information. CDISC's Unified Study Definitions Model (USDM) makes protocols machine-readable, but converting them is hard.",
+      "Clinical trial protocols remain dense, unstructured documents whose study design, endpoints, and schedule of activities get manually re-entered across EDC, data management, and biostatistics.",
     did: [
-      "Worked with the CDISC consortium to design a platform that turns clinical protocols into USDM-ready JSON.",
-      "Mapped protocol content (objectives, endpoints, schedule of activities, eligibility) to USDM structures.",
-      "Brought the clinical and pharmacological view needed to read protocols correctly, not just parse them.",
+      "Collaborated with the CDISC consortium on a platform transforming clinical protocols into machine-readable, USDM-ready JSON files.",
+      "Mapped study design elements, eligibility criteria, endpoints, and biomedical concepts accurately into USDM entities.",
+      "Applied pharmacological and trial operations expertise so complex clinical intent survives automated extraction.",
     ],
     impact:
-      "Moves protocol authoring toward digital, reusable study definitions that can feed EDC build, data standards and analytics automatically.",
-    stack: ["CDISC USDM", "JSON schema", "Protocol design", "Python", "NLP / LLMs"],
+      "Enables downstream study build and standards automation directly from structured digital protocol definitions.",
+    stack: ["CDISC USDM", "CDISC Biomedical Concepts", "JSON Schema", "Protocol Design", "Python"],
   },
   kg: {
-    tag: "Knowledge graphs",
-    title: "A multi-ontology biomedical knowledge graph",
+    tag: "Knowledge Representation",
+    title: "Multi-Ontology Biomedical Knowledge Graph",
     problem:
-      "Clinical terms live in separate vocabularies — SNOMED CT for clinical findings, MedDRA for adverse events, UMLS as a meta-thesaurus. AI models that can't link them make mistakes a clinician would never make.",
+      "Clinical concepts are fragmented across SNOMED CT, MedDRA, UMLS, LOINC, and CDISC Biomedical Concepts. AI agents without reconciled ontology relationships fail on synonymy, granularity shifts, and clinical hierarchy.",
     did: [
-      "Designed the core biomedical knowledge graphs for a clinical AI platform.",
-      "Reconciled concepts across SNOMED CT, UMLS and MedDRA into one connected layer.",
-      "Applied pharmacology knowledge to resolve the tricky mappings automated tools get wrong.",
+      "Architected foundational biomedical knowledge graphs reconciling SNOMED CT, UMLS, and MedDRA into a unified semantic layer.",
+      "Resolved clinically ambiguous cross-vocabulary mappings where purely lexical matching introduces errors.",
+      "Structured graph relationships to support deterministic lookup alongside downstream agentic reasoning.",
     ],
     impact:
-      "Gives downstream AI and agentic systems a clinically grounded way to reason about biomedical concepts.",
-    stack: ["SNOMED CT", "UMLS", "MedDRA", "LOINC", "KEGG", "DisGeNET", "Graph modelling", "Python"],
+      "Provides clinical AI applications a single, trustworthy biomedical reasoning substrate across vocabularies.",
+    stack: ["SNOMED CT", "UMLS", "MedDRA", "CDISC BC", "LOINC", "DisGeNET", "KEGG", "Python"],
   },
   agentic: {
-    tag: "Agentic AI",
-    title: "Clinical logic for agentic anomaly detection",
+    tag: "Agentic Clinical Systems",
+    title: "Clinical Logic for Agentic Data Anomaly Detection",
     problem:
-      "Finding anomalies in clinical trial data needs medical judgement — knowing which value, combination or timing is clinically implausible. Generic AI doesn't have that.",
+      "Detecting meaningful anomalies in clinical trial data requires pharmacological and physiological context — knowing which lab trajectories, concomitant medications, and adverse events are clinically implausible together.",
     did: [
-      "Designed clinical logic pipelines inside a biomedical concepts suite.",
-      "That suite became a core part of the company's first agentic AI framework for data anomaly detection.",
-      "Won an internal Saama hackathon (2025) with the Smart Biomedical Concepts Suite.",
+      "Designed clinical logic pipelines for the Smart Biomedical Concepts Suite (Winner, Saama Internal Hackathon 2025).",
+      "Integrated those pipelines as a core pillar of Saama’s first agentic AI framework for clinical Data Anomaly Detection.",
+      "Paired structured biomedical concept relationships with constrained model reasoning.",
     ],
     impact:
-      "Made clinical reasoning a reusable building block that AI agents can call, instead of rules hard-coded for each study.",
-    stack: ["Agentic frameworks", "Clinical rules", "Knowledge graphs", "LLM / SLM", "Python"],
+      "Turned reusable clinical domain logic into modular building blocks callable by autonomous review agents.",
+    stack: ["Agentic AI Frameworks", "CDISC Biomedical Concepts", "Clinical Logic", "LLM / SLM", "Python"],
   },
   golden: {
-    tag: "LLM evaluation",
-    title: "Golden datasets & clinical validation",
+    tag: "Model Evaluation & Governance",
+    title: "Golden Datasets & Clinical LLM Validation",
     problem:
-      "A clinical model that is 90% right is still unsafe. Teams need trustworthy ground truth and expert review to know whether a model is actually ready.",
+      "Off-the-shelf language model benchmarks do not measure regulatory-grade clinical accuracy; small hallucination rates quickly erode trust with clinical data managers and medical monitors.",
     did: [
-      "Built golden datasets for training and testing in-house models.",
-      "Validated model outputs by hand against strict clinical accuracy standards.",
-      "Turned expert judgement into repeatable evaluation sets the engineering team can reuse.",
+      "Curated gold-standard clinical datasets for training and benchmarking in-house LLMs and SLMs.",
+      "Performed rigorous manual domain validation of model outputs against clinical and terminology standards.",
+      "Converted recurring failure modes into structured acceptance tests for engineering iterations.",
     ],
     impact:
-      "Gave the team a clinically sound benchmark, so model improvements could be measured instead of assumed.",
-    stack: ["LLM evaluation", "Dataset curation", "Clinical review", "MedDRA / SNOMED", "Python"],
+      "Established clear, measurable clinical accuracy gates prior to production deployment.",
+    stack: ["Golden Datasets", "LLM / SLM Validation", "MedDRA & SNOMED CT", "Clinical QA", "Python"],
   },
   poc: {
-    tag: "Rapid prototyping",
-    title: "Python prototypes before engineering",
+    tag: "0 → 1 Product Discovery",
+    title: "Rapid Python Prototyping Before Engineering",
     problem:
-      "Clinical AI ideas often die in long spec documents, or get built before anyone checks they're useful.",
+      "Written requirement documents rarely capture the subtleties of clinical workflows, causing expensive rework once full engineering teams begin building.",
     did: [
-      "Build working UIs and small proofs of concept quickly with Python and AI-assisted coding.",
-      "Put clinical ideas in front of stakeholders early to check they're useful.",
-      "Hand engineering a tested concept and clear requirements instead of an untested idea.",
+      "Build functional Python interfaces and interactive mini-POCs early in discovery.",
+      "Validate clinical workflows live with domain stakeholders before committing engineering sprints.",
+      "Deliver tested reference implementations alongside clear technical and clinical specifications.",
     ],
     impact:
-      "Significantly faster validation of clinical ideas, and less engineering effort spent on the wrong things.",
-    stack: ["Python", "Rapid UI prototyping", "AI-assisted coding", "Product discovery"],
+      "Substantially compresses discovery-to-engineering cycles and de-risks new clinical product bets.",
+    stack: ["Python", "Rapid UI Prototyping", "Product Discovery", "Clinical Workflow Design"],
   },
 };
 
 /* ==========================================================
-   Skills
+   Capabilities
    ========================================================== */
 const SKILLS = {
   ai: {
-    key: ["Biomedical knowledge graphs", "CDISC USDM", "Agentic AI frameworks", "LLM validation", "Golden datasets"],
-    rest: ["SNOMED CT", "UMLS", "MedDRA", "LOINC mapping", "DisGeNET", "KEGG", "SLM reasoning models", "Clinical logic pipelines", "Protocol standardisation", "Python"],
+    key: ["CDISC USDM", "CDISC Biomedical Concepts (BC)", "Biomedical Knowledge Graphs", "Agentic AI Frameworks", "LLM / SLM Clinical Validation", "Golden Dataset Curation"],
+    rest: ["SNOMED CT", "UMLS", "MedDRA", "LOINC Mapping", "DisGeNET", "KEGG", "Clinical Logic Pipelines", "Digital Data Flow (DDF)", "Python"],
   },
   comp: {
-    key: ["Python", "R", "Structure-based drug design", "Molecular docking"],
-    rest: ["Schrödinger suite", "ADMET analysis", "Automated logic pipelines", "ImageJ", "GraphPad Prism", "Quantitative image analysis"],
+    key: ["Python", "R", "Structure-Based Drug Design", "Molecular Docking"],
+    rest: ["Schrödinger Suite", "ADMET Analysis", "Automated Logic Pipelines", "Rapid UI Prototyping", "ImageJ", "GraphPad Prism"],
   },
   lab: {
-    key: ["High-throughput screening", "iPSC-derived neurons", "Confocal & super-resolution imaging", "HPLC-MS (TOF)"],
-    rest: ["Stem cell differentiation", "Primary & immortalised cell lines", "Live-cell imaging", "siRNA knockdown", "Plasmid amplification & transfection", "qPCR / PCR", "Western blot", "ELISA", "Flow cytometry", "Protein purification", "LC-MS & chromatography", "Liquid handling systems", "Hepatocyte toxicology (LDH)"],
+    key: ["High-Throughput Screening (HTS)", "iPSC-Derived Human Dopaminergic Neurons", "Confocal & Super-Resolution Microscopy", "HPLC-MS (TOF)"],
+    rest: ["Stem Cell Differentiation", "Primary & Immortalised Cell Lines", "Live-Cell Imaging", "siRNA Knockdown", "Plasmid Amplification & Transfection", "qPCR / PCR", "Western Blot", "ELISA", "Flow Cytometry", "LC-MS & Chromatography", "Liquid Handling Systems", "Hepatocyte Toxicology (LDH)"],
   },
   lead: {
-    key: ["Team leadership (CDISC win)", "Cross-functional delivery", "Lab management"],
-    rest: ["Mentoring MSc students", "Training & SOPs", "GLP documentation", "EU-OSHA compliance", "Risk assessment", "Clinical trial validation", "Procurement & inventory (Oracle)", "Clinical Trials Operations (Johns Hopkins)"],
+    key: ["0 → 1 Clinical Product Leadership", "2× CDISC Challenge Team Lead", "Research Laboratory Management"],
+    rest: ["Cross-Functional SME Bridging", "GLP Documentation", "EU-OSHA Compliance", "Clinical Trial Validation", "Oracle Procurement & Operations", "MSc Supervision & Mentorship", "Clinical Trials Operations (Johns Hopkins)"],
   },
 };
 
 /* ==========================================================
-   Pathway states
+   Oxford Pathway States
    ========================================================== */
 const PATHWAY = {
   healthy: {
-    title: "Healthy lysosome",
+    title: "Wild-type lysosome",
     rate: 160,
     ph: "pH ≈ 4.5 · acidic",
     steps: [
-      "<b>Rabconnectin 3α</b> helps hold the V-ATPase together (V1 head on the V0 ring).",
-      "The V-ATPase uses ATP to <b>pump protons (H⁺)</b> into the lysosome, keeping it acidic.",
-      "Acidic pH activates <b>cathepsins</b> and other enzymes that break down cellular waste.",
-      "The V-ATPase also anchors the <b>Ragulator–Rag complex</b>, which recruits <b>mTORC1</b> to the lysosome surface.",
-      "Active mTORC1 <b>phosphorylates TFEB</b>, keeping it in the cytosol. Lysosome-building genes stay balanced.",
+      "<b>Rabconnectin 3α (DMXL2)</b> stabilises assembly of the V1 catalytic head onto the membrane-embedded V0 ring.",
+      "Intact V-ATPase hydrolyses ATP to <b>pump protons (H⁺)</b> into the lysosomal lumen, maintaining pH ≈ 4.5.",
+      "Acidic lumenal pH sustains <b>cathepsin</b> and hydrolase activity for autophagic cargo clearance.",
+      "V-ATPase engages the <b>Ragulator–Rag complex</b>, recruiting <b>mTORC1</b> to the lysosomal membrane.",
+      "Active mTORC1 <b>phosphorylates TFEB</b>, retaining it in the cytosol under nutrient-replete homeostasis.",
     ],
   },
   ko: {
-    title: "Without Rabconnectin 3α (DMXL2 knockout)",
+    title: "Rabconnectin 3α loss (DMXL2 knockout)",
     rate: 900,
-    ph: "pH ↑ · poorly acidified",
+    ph: "pH ↑ · impaired acidification",
     steps: [
-      "Without Rabconnectin 3α, the V-ATPase <b>loses structural stability</b>.",
-      "Proton pumping drops and the lysosome is <b>poorly acidified</b>.",
-      "Cathepsins lose activity, so <b>undegraded cargo builds up</b> and the lysosome swells.",
-      "The <b>Ragulator–Rag complex</b> can't bind properly, so mTORC1 is not recruited to the lysosome.",
-      "TFEB is no longer phosphorylated and <b>moves into the nucleus</b>, dysregulating MIT/TFE transcription.",
+      "Loss of Rabconnectin 3α compromises <b>V-ATPase structural stability</b>.",
+      "Proton translocation falls, leaving the lysosomal lumen <b>poorly acidified</b>.",
+      "Cathepsin maturation and hydrolytic activity drop, causing <b>undegraded cargo buildup</b> and lysosomal swelling.",
+      "Impaired <b>Ragulator–Rag</b> docking disrupts mTORC1 recruitment to the lysosomal surface.",
+      "Dephosphorylated <b>TFEB translocates to the nucleus</b>, dysregulating MIT/TFE transcriptional programmes.",
     ],
   },
   baf: {
-    title: "Bafilomycin A1 (experimental V-ATPase inhibitor)",
+    title: "Bafilomycin A1 (V-ATPase V0 inhibitor)",
     rate: 0,
-    ph: "pH ↑ · pumping blocked",
+    ph: "pH ↑ · proton pump blocked",
     steps: [
-      "<b>Bafilomycin A1</b> binds the V0 ring of the V-ATPase.",
-      "Proton pumping <b>stops</b> and lysosomal pH rises.",
-      "Cathepsins become inactive and <b>cargo accumulates</b>.",
-      "Used experimentally as a reference to compare against the Rabconnectin 3α loss model.",
+      "<b>Bafilomycin A1</b> binds the V0 c-ring subunit directly.",
+      "Proton translocation across the lysosomal membrane <b>halts completely</b>.",
+      "Lumenal pH rises rapidly, inactivating acid hydrolases and arresting autophagic flux.",
+      "Used alongside DMXL2 knockout MEFs to dissect structural vs. catalytic V-ATPase effects.",
     ],
   },
 };
 
 /* ==========================================================
-   App
+   App Runtime
    ========================================================== */
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches || location.search.includes("static");
-  if (location.search.includes("static")) document.documentElement.classList.add("static");
-  const qs = new URLSearchParams(location.search);
-  if (qs.get("theme")) document.documentElement.dataset.theme = qs.get("theme");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   $("#yr").textContent = new Date().getFullYear();
 
-  /* ---------- Theme ---------- */
+  /* ---------- Theme (Light default, Evening Ink optional) ---------- */
   const root = document.documentElement;
-  const saved = localStorage.getItem("theme");
-  if (saved) root.dataset.theme = saved;
+  const qs = new URLSearchParams(location.search);
+  const saved = qs.get("theme") || localStorage.getItem("rr_theme");
+  if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+
   $("#themeBtn").addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("theme", root.dataset.theme);
+    localStorage.setItem("rr_theme", root.dataset.theme);
   });
 
-  /* ---------- Nav ---------- */
-  const nav = $("#nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 10);
-  addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
+  /* ---------- Active section spy ---------- */
   const links = $$(".nav__links a");
   const spy = new IntersectionObserver(
     (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-active", a.hash === "#" + e.target.id));
+      if (e.isIntersecting) {
+        links.forEach((a) => a.classList.toggle("is-active", a.hash === "#" + e.target.id));
+      }
     }),
-    { rootMargin: "-45% 0px -50% 0px" }
+    { rootMargin: "-40% 0px -52% 0px" }
   );
   $$("section[id]").forEach((s) => spy.observe(s));
-
-  /* ---------- Reveal + counters ---------- */
-  const countUp = (el) => {
-    const target = +el.dataset.count, suffix = el.dataset.suffix || "";
-    if (reduceMotion) { el.textContent = target + suffix; return; }
-    const t0 = performance.now(), dur = 1400;
-    const tick = (t) => {
-      const p = Math.min((t - t0) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(target * eased) + suffix;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  const io = new IntersectionObserver(
-    (entries) => entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add("is-in");
-      const n = e.target.querySelector("[data-count]");
-      if (n) countUp(n);
-      io.unobserve(e.target);
-    }),
-    { threshold: 0.12 }
-  );
-  $$(".reveal").forEach((el) => io.observe(el));
 
   /* ---------- Modals ---------- */
   let lastFocus = null;
@@ -236,28 +206,34 @@ const PATHWAY = {
     document.body.style.overflow = "";
     lastFocus && lastFocus.focus();
   };
-  $$(".modal").forEach((m) => m.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeModal(m); }));
-  addEventListener("keydown", (e) => { if (e.key === "Escape") $$(".modal:not([hidden])").forEach(closeModal); });
+  $$(".modal").forEach((m) =>
+    m.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close]")) closeModal(m);
+    })
+  );
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape") $$(".modal:not([hidden])").forEach(closeModal);
+  });
 
-  /* ---------- Case studies ---------- */
+  /* ---------- Case study drawers ---------- */
   const caseModal = $("#caseModal");
   $$("[data-case]").forEach((card) =>
     card.addEventListener("click", () => {
       const c = CASES[card.dataset.case];
       $("#caseBody").innerHTML = `
-        <p class="eyebrow">${c.tag}</p>
+        <span class="laurel-badge">${c.tag}</span>
         <h2 id="caseTitle">${c.title}</h2>
         <div class="case__grid">
-          <div class="case__block"><h4>The problem</h4><p>${c.problem}</p></div>
-          <div class="case__block"><h4>What I did</h4><ul>${c.did.map((d) => `<li>${d}</li>`).join("")}</ul></div>
-          <div class="case__block"><h4>Result</h4><p>${c.impact}</p></div>
-          <div class="case__block"><h4>Tools &amp; domain</h4><div class="case__stack">${c.stack.map((s) => `<span>${s}</span>`).join("")}</div></div>
+          <div class="case__block"><h4>Clinical &amp; architectural challenge</h4><p>${c.problem}</p></div>
+          <div class="case__block"><h4>Contribution</h4><ul>${c.did.map((d) => `<li>${d}</li>`).join("")}</ul></div>
+          <div class="case__block"><h4>Outcome</h4><p>${c.impact}</p></div>
+          <div class="case__block"><h4>Standards &amp; stack</h4><div class="case__stack">${c.stack.map((s) => `<span>${s}</span>`).join("")}</div></div>
         </div>`;
       openModal(caseModal);
     })
   );
 
-  /* ---------- Skills ---------- */
+  /* ---------- Capabilities filter ---------- */
   const chips = $("#chips");
   const renderSkills = (k) => {
     const s = SKILLS[k];
@@ -265,23 +241,25 @@ const PATHWAY = {
       ...s.key.map((x) => `<span class="chip chip--key">${x}</span>`),
       ...s.rest.map((x) => `<span class="chip">${x}</span>`),
     ].join("");
-    $$(".chip", chips).forEach((c, i) => (c.style.animationDelay = i * 25 + "ms"));
   };
   $$(".stab").forEach((b) =>
     b.addEventListener("click", () => {
-      $$(".stab").forEach((x) => { x.classList.toggle("is-active", x === b); x.setAttribute("aria-selected", x === b); });
+      $$(".stab").forEach((x) => {
+        const active = x === b;
+        x.classList.toggle("is-active", active);
+        x.setAttribute("aria-selected", active);
+      });
       renderSkills(b.dataset.skill);
     })
   );
   renderSkills("ai");
 
-  /* ---------- QR ---------- */
+  /* ---------- QR Code ---------- */
   const qrModal = $("#qrModal");
   const siteUrl = SITE.siteUrl || (location.protocol.startsWith("http") ? location.origin + location.pathname : "");
   const loadQR = () => {
     const box = $("#qrBox");
-    $("#qrUrl").textContent = siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "") || "(set SITE.siteUrl)";
-    if (!siteUrl) { box.innerHTML = '<p class="muted small">QR appears once the site is online.</p>'; return; }
+    $("#qrUrl").textContent = siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
     const draw = () => {
       const qr = window.qrcode(0, "M");
       qr.addData(siteUrl);
@@ -292,26 +270,28 @@ const PATHWAY = {
     const s = document.createElement("script");
     s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
     s.onload = draw;
-    s.onerror = () => (box.innerHTML = '<p class="muted small">Couldn\'t load the QR code — check your connection.</p>');
+    s.onerror = () => (box.innerHTML = '<p class="muted small">Unable to load QR offline.</p>');
     document.head.appendChild(s);
   };
-  $("#qrBtn").addEventListener("click", () => { openModal(qrModal); loadQR(); });
+  $("#qrBtn").addEventListener("click", () => {
+    openModal(qrModal);
+    loadQR();
+  });
 
-  /* ---------- Image protection (deterrent) ---------- */
+  /* ---------- Image deterrent ---------- */
   document.addEventListener("contextmenu", (e) => { if (e.target.closest(".protect")) e.preventDefault(); });
   document.addEventListener("dragstart", (e) => { if (e.target.closest(".protect")) e.preventDefault(); });
 
-  /* ---------- Unpublished microscopy ---------- */
   if (SITE.showUnpublished) {
     $("#unpub").hidden = false;
     $("#unpubGrid").innerHTML = `
       <figure class="protect"><img src="assets/img/unpublished/ipsc-neurons-day47.jpg" alt="Day 47 iPSC-derived dopaminergic neurons immunostained for MAP2, TH and Hoechst" loading="lazy" draggable="false"><div class="wm"></div>
         <figcaption>Day 47 iPSC-derived dopaminergic neurons · MAP2 (green), TH (red), Hoechst (blue) · revised StemBANCC protocol</figcaption></figure>
-      <figure class="protect"><img src="assets/img/unpublished/ipsc-brightfield.jpg" alt="Brightfield image of maturing iPSC-derived neurons forming networks" loading="lazy" draggable="false"><div class="wm"></div>
-        <figcaption>Maturing neuronal networks · brightfield</figcaption></figure>`;
+      <figure class="protect"><img src="assets/img/unpublished/ipsc-brightfield.jpg" alt="Brightfield image of maturing iPSC-derived neuronal networks" loading="lazy" draggable="false"><div class="wm"></div>
+        <figcaption>Maturing human dopaminergic neuronal networks · brightfield</figcaption></figure>`;
   }
 
-  /* ---------- Pathway animation ---------- */
+  /* ---------- Oxford Pathway SVG Animation ---------- */
   const svg = $("#psvg");
   const NS = "http://www.w3.org/2000/svg";
   const mk = (tag, attrs, parent) => {
@@ -321,45 +301,61 @@ const PATHWAY = {
     return el;
   };
 
-  // Membrane lipids
   const lip = $("#lipids");
-  for (let x = 4; x < 820; x += 12) {
-    if (x > 390 && x < 486) continue; // gap for V0
-    mk("circle", { cx: x, cy: 241, r: 4.2, class: "lipid" }, lip);
-    mk("circle", { cx: x, cy: 261, r: 4.2, class: "lipid" }, lip);
+  for (let x = 6; x < 820; x += 13) {
+    if (x > 390 && x < 486) continue;
+    mk("circle", { cx: x, cy: 241, r: 4, class: "lipid" }, lip);
+    mk("circle", { cx: x, cy: 261, r: 4, class: "lipid" }, lip);
   }
 
-  // Undegraded cargo
   const waste = $("#waste");
   let seed = 7;
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-  for (let i = 0; i < 26; i++) {
-    mk("circle", { cx: 60 + rnd() * 540, cy: 300 + rnd() * 150, r: 3 + rnd() * 6, class: "waste-dot" }, waste);
+  for (let i = 0; i < 24; i++) {
+    mk("circle", { cx: 60 + rnd() * 540, cy: 300 + rnd() * 145, r: 3 + rnd() * 5.5, class: "waste-dot" }, waste);
   }
 
-  // Cathepsins (little "pac" shapes)
   const cath = $("#cath");
   [[150, 330], [260, 400], [520, 360], [600, 430], [360, 440]].forEach(([x, y]) => {
     mk("path", { d: "M0 0L10-6A12 12 0 1 0 10 6Z", transform: `translate(${x} ${y})`, class: "cath-s" }, cath);
   });
 
-  // Protons
   const pg = $("#protons");
   let state = "healthy", lastSpawn = 0, parts = [];
   const spawn = () => {
-    const el = mk("circle", { r: 4, class: "proton" }, pg);
-    parts.push({ el, t: 0, x0: 380 + Math.random() * 100, y0: 200 + Math.random() * 20, x2: 120 + Math.random() * 520, y2: 300 + Math.random() * 140 });
+    const el = mk("circle", { r: 3.8, class: "proton" }, pg);
+    parts.push({
+      el,
+      t: 0,
+      x0: 382 + Math.random() * 96,
+      y0: 198 + Math.random() * 20,
+      x2: 120 + Math.random() * 500,
+      y2: 300 + Math.random() * 140,
+    });
   };
   const loop = (now) => {
     const rate = PATHWAY[state].rate;
-    if (rate && now - lastSpawn > rate && parts.length < 60) { spawn(); lastSpawn = now; }
+    if (rate && now - lastSpawn > rate && parts.length < 55) {
+      spawn();
+      lastSpawn = now;
+    }
     parts = parts.filter((p) => {
       p.t += 0.008;
       let x, y, o = 1;
-      if (p.t < 0.35) { const k = p.t / 0.35; x = p.x0 + (430 - p.x0) * k; y = p.y0 + (250 - p.y0) * k; }
-      else { const k = (p.t - 0.35) / 0.65; x = 430 + (p.x2 - 430) * k; y = 250 + (p.y2 - 250) * k; o = 1 - k * 0.8; }
+      if (p.t < 0.35) {
+        const k = p.t / 0.35;
+        x = p.x0 + (430 - p.x0) * k;
+        y = p.y0 + (250 - p.y0) * k;
+      } else {
+        const k = (p.t - 0.35) / 0.65;
+        x = 430 + (p.x2 - 430) * k;
+        y = 250 + (p.y2 - 250) * k;
+        o = 1 - k * 0.8;
+      }
       if (p.t >= 1) { p.el.remove(); return false; }
-      p.el.setAttribute("cx", x); p.el.setAttribute("cy", y); p.el.setAttribute("opacity", o);
+      p.el.setAttribute("cx", x);
+      p.el.setAttribute("cy", y);
+      p.el.setAttribute("opacity", o);
       return true;
     });
     requestAnimationFrame(loop);
@@ -371,17 +367,23 @@ const PATHWAY = {
     svg.classList.add("state-" + s);
     $("#phText").textContent = PATHWAY[s].ph;
     $("#pTitle").textContent = PATHWAY[s].title;
-    $("#pSteps").innerHTML = PATHWAY[s].steps.map((t, i) => `<li style="animation-delay:${i * 80}ms">${t}</li>`).join("");
-    $$(".ptab").forEach((b) => { const on = b.dataset.state === s; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", on); });
+    $("#pSteps").innerHTML = PATHWAY[s].steps.map((t) => `<li>${t}</li>`).join("");
+    $$(".ptab").forEach((b) => {
+      const on = b.dataset.state === s;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on);
+    });
   };
   $$(".ptab").forEach((b) => b.addEventListener("click", () => setState(b.dataset.state)));
   setState("healthy");
 
-  // Only animate while visible
   if (!reduceMotion) {
     let running = false;
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !running) { running = true; requestAnimationFrame(loop); }
+      if (e.isIntersecting && !running) {
+        running = true;
+        requestAnimationFrame(loop);
+      }
     }).observe(svg);
   }
 })();
