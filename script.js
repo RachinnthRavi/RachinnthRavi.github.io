@@ -12,88 +12,102 @@ const SITE = {
    ========================================================== */
 const CASES = {
   cdisc: {
-    tag: "1st Place · CDISC AI Innovation Challenge (2025 & 2026)",
+    tag: "1st place · CDISC AI Innovation Challenge (2025 & 2026)",
     title: "Consecutive first-place wins at the CDISC AI Innovation Challenge",
     problem:
-      "Clinical data identification and standards alignment sit on the critical path before SDTM mapping, protocol digitization, or downstream analytics can run. Manual curation is slow, variable across studies, and heavily dependent on scarce standards specialists.",
+      "Clinical data has to be identified and aligned to standards before anything downstream can use it. Doing that by hand is slow, varies between studies and relies on scarce standards specialists.",
     did: [
-      "Led cross-functional teams across consecutive 1st-place finishes in 2025 and 2026, taking clinical standards problems from early concept to production-grade tools.",
-      "Grounded system architecture in CDISC Biomedical Concepts (BC), USDM structures, and controlled clinical terminologies.",
-      "Defined deterministic clinical validation rules alongside rapid Python prototypes to bridge subject-matter expertise and software execution.",
+      "Led the team across first-place finishes in 2025 and 2026, taking ideas from concept to working, production-quality tools.",
+      "Grounded the design in CDISC Biomedical Concepts, USDM and controlled clinical terminologies.",
+      "Defined the clinical validation logic and built Python prototypes so subject-matter expertise and engineering moved together.",
     ],
     impact:
-      "Recognized two years running with 1st Place by the global consortium governing clinical trial data standards.",
-    stack: ["CDISC Biomedical Concepts", "USDM", "Clinical Data Identification", "LLM / SLM Reasoning", "Python"],
+      "Recognised with first place two years running by the organisation that sets clinical data standards.",
+    stack: ["CDISC Biomedical Concepts", "USDM", "Clinical data identification", "LLM / SLM reasoning", "Python"],
   },
-  usdm: {
-    tag: "Digital Data Flow · USDM",
-    title: "Clinical Protocol to USDM-Ready JSON",
+  pipeline: {
+    tag: "Flagship system · Protocol digitisation",
+    title: "Protocol Intelligence Platform: a 67-agent USDM v4.0 pipeline",
     problem:
-      "Clinical trial protocols remain dense, unstructured documents whose study design, endpoints, and schedule of activities get manually re-entered across EDC, data management, and biostatistics.",
+      "A protocol runs to 80–300 pages, and the same fact (an ECG at week 1 and week 13, say) is re-entered by different people into EDC, data management and risk-monitoring tools, taking weeks per study. USDM defines the target representation but not how to author it from natural-language text.",
     did: [
-      "Collaborated with the CDISC consortium on a platform transforming clinical protocols into machine-readable, USDM-ready JSON files.",
-      "Mapped study design elements, eligibility criteria, endpoints, and biomedical concepts accurately into USDM entities.",
-      "Applied pharmacological and trial operations expertise so complex clinical intent survives automated extraction.",
+      "Grounded the design in an empirical study of 82 oncology protocols: 8,999 table-of-contents entries, 3,197 extracted tables and 72 schedule-of-activities tables.",
+      "Found that a table with at least four columns, a merged-cell ratio above zero and a schedule-of-activities caption identifies the schedule with over 95% precision, and built extraction around that.",
+      "Organised the work into six tiers of 67 agents sharing one knowledge graph, with one human validation gate and an amendment tier that only runs when a protocol changes.",
+      "Validated against a fully constructed USDM v4.0 reference for a Phase III study, with a second reference to catch pipeline over-tuning.",
     ],
     impact:
-      "Enables downstream study build and standards automation directly from structured digital protocol definitions.",
-    stack: ["CDISC USDM", "CDISC Biomedical Concepts", "JSON Schema", "Protocol Design", "Python"],
+      "One protocol PDF yields five artefacts in parallel: a validated USDM v4.0 JSON, a Biomedical Concept library with SDTM dataset specializations, an ODM-XML CRF specification, a risk-based quality management indicator document and a data quality scenario specification.",
+    stack: ["USDM v4.0", "Multi-agent orchestration", "Knowledge graph", "ODM-XML", "SDTM", "RBQM", "Python"],
+  },
+  sadm: {
+    tag: "Flagship system · Statistical analysis plans",
+    title: "SADM: statistical analysis plans as machine-readable data",
+    problem:
+      "Statistical analysis plans are almost always narrative PDFs or Word files. Their statistical intent cannot be validated automatically, reused across studies or reviewed with tooling.",
+    did: [
+      "Designed a schema, version 9.0, that extends USDM v4.0 through its extension mechanism to cover the content a SAP encodes under ICH E9 and E9(R1).",
+      "Followed USDM's knowledge-graph pattern: every class a node, every relationship a directed edge with declared cardinality.",
+      "Modelled hypotheses, multiplicity (testing families and alpha-transfer rules), missing-data strategies, censoring rules, and sensitivity, subgroup and interim analyses.",
+      "Introduced reusable analysis and derivation concepts, and machine-readable condition expressions for event and censoring logic.",
+    ],
+    impact:
+      "Statistical intent becomes queryable and comparable across studies. A companion terminology file carries 38 codelists and 206 coded terms aligned to NCI Thesaurus codes.",
+    stack: ["USDM v4.0", "ICH E9(R1)", "Knowledge-graph schema", "NCI Thesaurus", "JSON"],
+  },
+  thread: {
+    tag: "SCDM AI Hackathon · Proof of concept",
+    title: "The Golden Thread: tag a protocol once, trace every change",
+    problem:
+      "A protocol and everything derived from it (forms, risk indicators, data checks) live in different systems with no shared identifier. When an amendment lands, someone has to re-read the protocol to find what it invalidates, and that work is neither recorded nor repeatable.",
+    did: [
+      "Extracted contextual biomedical concepts once, each with a verbatim source quote that is checked against the protocol text.",
+      "Coded every concept against four dictionaries (NCIt, LOINC, MedDRA and WHODrug) with category-aware matching.",
+      "Drove risk assessment, eCRF generation and data quality checks from the same concept layer, with forward and backward traceability.",
+    ],
+    impact:
+      "On a real 149-page Phase 1/2 vaccine protocol: 209 concepts, 312 evidence-backed links and a 100% quote verification pass rate. The risk assessment run produced 9 critical-to-quality factors, 15 scored risks and 9 key risk indicators, each citing the concepts it rests on.",
+    stack: ["Contextual Biomedical Concepts", "NCIt", "LOINC", "MedDRA", "WHODrug", "RBQM", "eCRF", "Python"],
   },
   kg: {
-    tag: "Knowledge Representation",
-    title: "Multi-Ontology Biomedical Knowledge Graph",
+    tag: "Knowledge representation",
+    title: "Multi-ontology biomedical knowledge graph",
     problem:
-      "Clinical concepts are fragmented across SNOMED CT, MedDRA, UMLS, LOINC, and CDISC Biomedical Concepts. AI agents without reconciled ontology relationships fail on synonymy, granularity shifts, and clinical hierarchy.",
+      "Clinical concepts are spread across SNOMED CT, MedDRA, UMLS and other vocabularies. An AI system that cannot link them makes mistakes a clinician would not.",
     did: [
-      "Architected foundational biomedical knowledge graphs reconciling SNOMED CT, UMLS, and MedDRA into a unified semantic layer.",
-      "Resolved clinically ambiguous cross-vocabulary mappings where purely lexical matching introduces errors.",
-      "Structured graph relationships to support deterministic lookup alongside downstream agentic reasoning.",
+      "Architected foundational biomedical knowledge graphs for a clinical AI platform.",
+      "Reconciled concepts across SNOMED CT, UMLS and MedDRA into one connected layer.",
+      "Applied pharmacology knowledge to mappings that purely lexical matching gets wrong.",
     ],
     impact:
-      "Provides clinical AI applications a single, trustworthy biomedical reasoning substrate across vocabularies.",
-    stack: ["SNOMED CT", "UMLS", "MedDRA", "CDISC BC", "LOINC", "DisGeNET", "KEGG", "Python"],
+      "Gives downstream AI and agentic systems a clinically grounded way to reason across vocabularies.",
+    stack: ["SNOMED CT", "UMLS", "MedDRA", "LOINC", "DisGeNET", "KEGG", "Graph modelling", "Python"],
   },
   agentic: {
-    tag: "Agentic Clinical Systems",
-    title: "Clinical Logic for Agentic Data Anomaly Detection",
+    tag: "Agentic systems",
+    title: "Clinical logic for agentic anomaly detection",
     problem:
-      "Detecting meaningful anomalies in clinical trial data requires pharmacological and physiological context — knowing which lab trajectories, concomitant medications, and adverse events are clinically implausible together.",
+      "Finding anomalies in trial data takes medical judgement: knowing which values, combinations or timings are clinically implausible.",
     did: [
-      "Designed clinical logic pipelines for the Smart Biomedical Concepts Suite (Winner, Saama Internal Hackathon 2025).",
-      "Integrated those pipelines as a core pillar of Saama’s first agentic AI framework for clinical Data Anomaly Detection.",
-      "Paired structured biomedical concept relationships with constrained model reasoning.",
+      "Designed clinical logic pipelines for the Smart Biomedical Concepts Suite, winner of an internal Saama hackathon in 2025.",
+      "That suite became a foundational component of Saama's first agentic framework, for data anomaly detection.",
     ],
     impact:
-      "Turned reusable clinical domain logic into modular building blocks callable by autonomous review agents.",
-    stack: ["Agentic AI Frameworks", "CDISC Biomedical Concepts", "Clinical Logic", "LLM / SLM", "Python"],
+      "Made clinical reasoning a reusable building block that AI agents can call, instead of rules hard-coded for each study.",
+    stack: ["Agentic frameworks", "Clinical rules", "Knowledge graphs", "LLM / SLM", "Python"],
   },
   golden: {
-    tag: "Model Evaluation & Governance",
-    title: "Golden Datasets & Clinical LLM Validation",
+    tag: "Model evaluation",
+    title: "Golden datasets and clinical validation",
     problem:
-      "Off-the-shelf language model benchmarks do not measure regulatory-grade clinical accuracy; small hallucination rates quickly erode trust with clinical data managers and medical monitors.",
+      "A clinical model that is mostly right can still be unsafe. Teams need trustworthy ground truth and expert review to know when a model is ready.",
     did: [
-      "Curated gold-standard clinical datasets for training and benchmarking in-house LLMs and SLMs.",
-      "Performed rigorous manual domain validation of model outputs against clinical and terminology standards.",
-      "Converted recurring failure modes into structured acceptance tests for engineering iterations.",
+      "Created golden datasets for training and testing in-house models.",
+      "Reviewed model output by hand against strict clinical accuracy standards.",
     ],
     impact:
-      "Established clear, measurable clinical accuracy gates prior to production deployment.",
-    stack: ["Golden Datasets", "LLM / SLM Validation", "MedDRA & SNOMED CT", "Clinical QA", "Python"],
-  },
-  poc: {
-    tag: "0 → 1 Product Discovery",
-    title: "Rapid Python Prototyping Before Engineering",
-    problem:
-      "Written requirement documents rarely capture the subtleties of clinical workflows, causing expensive rework once full engineering teams begin building.",
-    did: [
-      "Build functional Python interfaces and interactive mini-POCs early in discovery.",
-      "Validate clinical workflows live with domain stakeholders before committing engineering sprints.",
-      "Deliver tested reference implementations alongside clear technical and clinical specifications.",
-    ],
-    impact:
-      "Substantially compresses discovery-to-engineering cycles and de-risks new clinical product bets.",
-    stack: ["Python", "Rapid UI Prototyping", "Product Discovery", "Clinical Workflow Design"],
+      "Gave the team a clinically sound benchmark, so improvements could be measured rather than assumed.",
+    stack: ["LLM evaluation", "Dataset curation", "Clinical review", "MedDRA", "SNOMED CT", "Python"],
   },
 };
 
@@ -183,15 +197,16 @@ const PATHWAY = {
 
   /* ---------- Active section spy ---------- */
   const links = $$(".nav__links a");
+  const navTargets = new Set(links.map((a) => a.hash.slice(1)));
   const spy = new IntersectionObserver(
     (entries) => entries.forEach((e) => {
-      if (e.isIntersecting) {
+      if (e.isIntersecting && navTargets.has(e.target.id)) {
         links.forEach((a) => a.classList.toggle("is-active", a.hash === "#" + e.target.id));
       }
     }),
     { rootMargin: "-40% 0px -52% 0px" }
   );
-  $$("section[id]").forEach((s) => spy.observe(s));
+  $$("section[id]").forEach((s) => { if (navTargets.has(s.id)) spy.observe(s); });
 
   /* ---------- Modals ---------- */
   let lastFocus = null;
@@ -220,6 +235,7 @@ const PATHWAY = {
   $$("[data-case]").forEach((card) =>
     card.addEventListener("click", () => {
       const c = CASES[card.dataset.case];
+      if (!c) return;
       $("#caseBody").innerHTML = `
         <span class="laurel-badge">${c.tag}</span>
         <h2 id="caseTitle">${c.title}</h2>
@@ -278,6 +294,23 @@ const PATHWAY = {
     loadQR();
   });
 
+
+  /* ---------- Video (loads YouTube only after the visitor presses play) ---------- */
+  const ytFrame = $("#ytFrame");
+  if (ytFrame) {
+    $("#ytPlay").addEventListener("click", () => {
+      const id = ytFrame.dataset.yt;
+      ytFrame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="SmartClinSAP, Saama Research" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    });
+  }
+
+  /* ---------- Position paper: open when linked ---------- */
+  const paper = $("#paper");
+  const openPaper = () => { if (paper) paper.open = true; };
+  const jump = $("#paperJump");
+  if (jump) jump.addEventListener("click", openPaper);
+  if (location.hash === "#paper") openPaper();
+
   /* ---------- Image deterrent ---------- */
   document.addEventListener("contextmenu", (e) => { if (e.target.closest(".protect")) e.preventDefault(); });
   document.addEventListener("dragstart", (e) => { if (e.target.closest(".protect")) e.preventDefault(); });
@@ -333,7 +366,7 @@ const PATHWAY = {
       y2: 300 + Math.random() * 140,
     });
   };
-  const loop = (now) => {
+  const loopStep = (now) => {
     const rate = PATHWAY[state].rate;
     if (rate && now - lastSpawn > rate && parts.length < 55) {
       spawn();
@@ -358,7 +391,6 @@ const PATHWAY = {
       p.el.setAttribute("opacity", o);
       return true;
     });
-    requestAnimationFrame(loop);
   };
 
   const setState = (s) => {
@@ -382,7 +414,14 @@ const PATHWAY = {
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && !running) {
         running = true;
-        requestAnimationFrame(loop);
+        const wrappedLoop = (now) => {
+          if (!running) return;
+          loopStep(now);
+          requestAnimationFrame(wrappedLoop);
+        };
+        requestAnimationFrame(wrappedLoop);
+      } else if (!e.isIntersecting) {
+        running = false;
       }
     }).observe(svg);
   }
