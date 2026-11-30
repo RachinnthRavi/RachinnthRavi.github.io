@@ -2,9 +2,58 @@
    SITE SETTINGS
    ========================================================== */
 const SITE = {
-  // Set to true only after Dr Milosevic confirms the microscopy images can be shown publicly.
-  showUnpublished: false,
   siteUrl: "https://rachinnth.com",
+};
+
+/* ==========================================================
+   Confocal Microscopy Plates (University of Oxford)
+   ========================================================== */
+const PLATES = {
+  fig1: {
+    tag: "Figure 1 · Fixed immunohistochemistry",
+    title: "iPSC-derived human dopaminergic neurons",
+    src: "assets/img/microscopy/fig1-ipsc-dopaminergic-neurons.jpg",
+    alt: "iPSC-derived human dopaminergic neurons stained for MAP2 in green, tyrosine hydroxylase in far-red, and Hoechst nuclear stain in blue",
+    channels: ["488 nm · MAP2 (Green)", "640 nm · Tyrosine Hydroxylase (Far-Red)", "355 nm · Hoechst / DAPI"],
+    caption:
+      "Human iPSC-derived dopaminergic neurons stained for dendritic marker MAP2 (green) and tyrosine hydroxylase (TH, far-red) alongside nuclear counterstain. Fixed immunohistochemistry performed using complementary mouse and rat primary antibodies.",
+  },
+  fig2: {
+    tag: "Figure 2 · Live spinning-disk confocal",
+    title: "Lysosomal & autophagosomal morphology (LAMP1-EGFP / LC3-mRFP)",
+    src: "assets/img/microscopy/fig2-lamp1-lc3-autophagy.jpg",
+    alt: "Side-by-side live spinning-disk confocal micrographs of disease-model MEFs transfected with LAMP1-EGFP and LC3-mRFP with Hoechst nuclear stain",
+    channels: ["488 nm · LAMP1-EGFP", "532 nm · LC3-mRFP", "355 nm · Hoechst"],
+    caption:
+      "Disease-model MEFs exhibiting dysfunctional lysosomal and autophagosomal morphology and physiology, co-transfected with LAMP1-EGFP and LC3-mRFP and counterstained with Hoechst for live spinning-disk confocal imaging.",
+  },
+  fig3: {
+    tag: "Figure 3 · Live spinning-disk confocal",
+    title: "Active lysosomal cathepsins (Magic Red / Cresyl Violet)",
+    src: "assets/img/microscopy/fig3-magic-red-cathepsins.jpg",
+    alt: "Side-by-side live spinning-disk confocal micrographs of disease-model MEFs stained with Magic Red Cresyl Violet for active cathepsins and Hoechst",
+    channels: ["532 nm · Cresyl Violet (Magic Red)", "355 nm · Hoechst"],
+    caption:
+      "Disease-model MEFs stained with Magic Red substrate (Cresyl Violet) to read out active lysosomal cathepsin proteolysis alongside Hoechst nuclear counterstain under live spinning-disk confocal microscopy.",
+  },
+  fig4: {
+    tag: "Figure 4 · Live spinning-disk confocal",
+    title: "TFEB nuclear vs. cytosolic localisation (TFEB-EGFP)",
+    src: "assets/img/microscopy/fig4-tfeb-egfp-translocation.jpg",
+    alt: "Side-by-side live spinning-disk confocal micrographs of disease-model MEFs transfected with TFEB-EGFP showing nuclear translocation on the left and cytosolic localisation on the right",
+    channels: ["488 nm · TFEB-EGFP", "355 nm · Hoechst"],
+    caption:
+      "Disease-model MEFs transfected with TFEB-EGFP and counterstained with Hoechst, contrasting nuclear TFEB translocation (left) with cytosolic retention (right) under live spinning-disk confocal microscopy.",
+  },
+  fig5: {
+    tag: "Figure 5 · Live spinning-disk confocal",
+    title: "Mitochondrial network morphology (Mito-mCherry)",
+    src: "assets/img/microscopy/fig5-mito-mcherry-network.jpg",
+    alt: "Side-by-side live spinning-disk confocal micrographs of disease-model MEFs transfected with Mito-mCherry showing mitochondrial network morphology",
+    channels: ["532 nm · Mito-mCherry (mRFP)"],
+    caption:
+      "Disease-model MEFs transfected with mitochondrial surface marker Mito-mCherry and imaged live by spinning-disk confocal microscopy to resolve tubular and perinuclear mitochondrial architecture.",
+  },
 };
 
 /* ==========================================================
@@ -311,17 +360,29 @@ const PATHWAY = {
   if (jump) jump.addEventListener("click", openPaper);
   if (location.hash === "#paper") openPaper();
 
-  /* ---------- Image deterrent ---------- */
+  /* ---------- Image deterrent & Microscopy plate zoom ---------- */
   document.addEventListener("contextmenu", (e) => { if (e.target.closest(".protect")) e.preventDefault(); });
   document.addEventListener("dragstart", (e) => { if (e.target.closest(".protect")) e.preventDefault(); });
 
-  if (SITE.showUnpublished) {
-    $("#unpub").hidden = false;
-    $("#unpubGrid").innerHTML = `
-      <figure class="protect"><img src="assets/img/unpublished/ipsc-neurons-day47.jpg" alt="Day 47 iPSC-derived dopaminergic neurons immunostained for MAP2, TH and Hoechst" loading="lazy" draggable="false"><div class="wm"></div>
-        <figcaption>Day 47 iPSC-derived dopaminergic neurons · MAP2 (green), TH (red), Hoechst (blue) · revised StemBANCC protocol</figcaption></figure>
-      <figure class="protect"><img src="assets/img/unpublished/ipsc-brightfield.jpg" alt="Brightfield image of maturing iPSC-derived neuronal networks" loading="lazy" draggable="false"><div class="wm"></div>
-        <figcaption>Maturing human dopaminergic neuronal networks · brightfield</figcaption></figure>`;
+  const plateModal = $("#plateModal");
+  if (plateModal) {
+    $$("[data-plate]").forEach((el) =>
+      el.addEventListener("click", () => {
+        const p = PLATES[el.dataset.plate];
+        if (!p) return;
+        $("#plateBody").innerHTML = `
+          <span class="laurel-badge">${p.tag}</span>
+          <h2 id="plateTitle">${p.title}</h2>
+          <div class="mplate__channels" style="margin-top:0.65rem">${p.channels.map((c) => `<span>${c}</span>`).join("")}</div>
+          <div class="plate-modal__stage protect">
+            <img src="${p.src}" alt="${p.alt}" draggable="false" />
+            <div class="wm" aria-hidden="true"></div>
+          </div>
+          <p class="plate-modal__caption">${p.caption}</p>
+          <p class="plate-modal__credit">Unpublished research micrograph · Copyright rests with the University of Oxford (Milosevic Group, WCHG / NDM). Illustrative portfolio review only; do not download or reproduce.</p>`;
+        openModal(plateModal);
+      })
+    );
   }
 
   /* ---------- Oxford Pathway SVG Animation ---------- */

@@ -730,11 +730,191 @@ p:last-child { margin-bottom: 0; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Ctext x='0' y='90' transform='rotate(-22 160 80)' font-family='Plus Jakarta Sans,Arial' font-size='14' font-weight='600' fill='white' fill-opacity='0.22'%3E© Milosevic Lab · Oxford · Do not reproduce%3C/text%3E%3C/svg%3E");
   background-repeat: repeat;
 }
-.unpub { margin-top: 1.5rem; padding: 1.3rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
-.notice { font-size: 0.84rem; color: var(--brass); margin-bottom: 1rem; }
-.unpub__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1rem; }
-.unpub__grid figure { margin: 0; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); }
-.unpub__grid figcaption { font-size: 0.8rem; color: var(--muted); padding: 0.6rem 0.8rem; background: var(--surface-tint); }
+
+/* ---------- Confocal Microscopy Portfolio ---------- */
+.microscopy {
+  margin-top: 1.5rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.microscopy__head {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.25rem 2rem;
+  align-items: start;
+  padding-bottom: 1.4rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.microscopy__head h3 {
+  font-size: clamp(1.32rem, 2.1vw, 1.6rem);
+  margin-bottom: 0.45rem;
+}
+.microscopy__head p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.62;
+  margin: 0;
+}
+.microscopy__notice {
+  padding: 0.85rem 1.05rem;
+  border-radius: var(--radius-sm);
+  background: var(--brass-bg);
+  border: 1px solid var(--brass-border);
+  color: var(--ink) !important;
+  font-size: 0.83rem !important;
+  line-height: 1.5 !important;
+}
+.mplate {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+  display: flex;
+  flex-direction: column;
+}
+.mplate--lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+  margin-bottom: 1.15rem;
+}
+.mplate__stage {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: #0B111C;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.mplate__stage img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.35s var(--ease);
+}
+.mplate__stage:hover img {
+  transform: scale(1.015);
+}
+.mplate__body {
+  padding: 1.1rem 1.25rem;
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border-top: 1px solid var(--line);
+}
+.mplate--lead .mplate__body {
+  border-top: 0;
+  border-left: 1px solid var(--line);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  justify-content: center;
+}
+.mplate__body h4 {
+  font-family: var(--font-serif);
+  font-size: 1.16rem;
+  line-height: 1.28;
+  color: var(--ink);
+  margin: 0;
+}
+.mplate--lead .mplate__body h4 {
+  font-size: clamp(1.28rem, 2vw, 1.48rem);
+}
+.mplate__channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+.mplate__channels span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.ch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.ch-dot--488 { background: #16A34A; }
+.ch-dot--532 { background: #EA580C; }
+.ch-dot--640 { background: #DC2626; }
+.ch-dot--355 { background: #2563EB; }
+.mplate__body p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.58;
+  margin: 0;
+  flex: 1;
+}
+.mplate--lead .mplate__body p {
+  flex: 0;
+}
+.mplate__zoom {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--oxford);
+  text-decoration: underline;
+  text-decoration-color: var(--brass-border);
+  text-underline-offset: 4px;
+}
+.mplate__zoom:hover {
+  text-decoration-color: var(--brass);
+}
+.microscopy__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.modal__panel--plate {
+  width: min(960px, 100%);
+}
+.plate-modal__stage {
+  margin-top: 0.95rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0B111C;
+}
+.plate-modal__stage img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.plate-modal__caption {
+  margin-top: 0.95rem;
+  font-size: 0.93rem;
+  color: var(--body);
+  line-height: 1.62;
+}
+.plate-modal__credit {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
 
 /* ---------- Capabilities ---------- */
 .stabs {
@@ -995,9 +1175,9 @@ p:last-child { margin-bottom: 0; }
   .dossier--lead { grid-column: span 2; }
   .ledger__row { grid-template-columns: 44px 1fr; gap: 0.6rem 1rem; }
   .ledger__desc { grid-column: 2; }
-  .pathway { grid-template-columns: 1fr; }
-  .oxgrid { grid-template-columns: 1fr; }
-  .dual-columns { grid-template-columns: 1fr; }
+  .pathway { grid-template-columns: minmax(0, 1fr); }
+  .oxgrid { grid-template-columns: minmax(0, 1fr); }
+  .dual-columns { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 760px) {
@@ -1019,16 +1199,16 @@ p:last-child { margin-bottom: 0; }
     width: min(195px, 56%);
   }
   .portrait-meta { justify-content: flex-start; }
-  .credentials { grid-template-columns: 1fr; gap: 0.95rem; }
+  .credentials { grid-template-columns: minmax(0, 1fr); gap: 0.95rem; }
   .dossier-grid { grid-template-columns: minmax(0, 1fr); }
-  .dossier--lead { grid-column: auto; grid-template-columns: 1fr; gap: 1rem; }
+  .dossier--lead { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .dossier--lead .dossier__right { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 1rem; }
   .dossier--span2 { grid-column: auto; }
-  .ledger__row { grid-template-columns: 1fr; gap: 0.35rem; }
+  .ledger__row { grid-template-columns: minmax(0, 1fr); gap: 0.35rem; }
   .ledger__desc { grid-column: auto; }
-  .oxpillars { grid-template-columns: 1fr; }
-  .tl { grid-template-columns: 1fr; gap: 0.25rem; }
-  .honor { grid-template-columns: 1fr; gap: 0.2rem; }
+  .oxpillars { grid-template-columns: minmax(0, 1fr); }
+  .tl { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  .honor { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
   .pathway { padding: 0.9rem; }
 
   .mbar {
@@ -1211,15 +1391,21 @@ p:last-child { margin-bottom: 0; }
 .tk--d { grid-column: 2; }
 
 @media (max-width: 1024px) {
-  .video { grid-template-columns: 1fr; }
-  .standards-grid { grid-template-columns: 1fr; }
+  .video { grid-template-columns: minmax(0, 1fr); }
+  .standards-grid { grid-template-columns: minmax(0, 1fr); }
   .photo-wall { columns: 2; }
+  .microscopy__head { grid-template-columns: minmax(0, 1fr); }
+  .mplate--lead { grid-template-columns: minmax(0, 1fr); }
+  .mplate--lead .mplate__body { border-left: 0; border-top: 1px solid var(--line); }
 }
 @media (max-width: 760px) {
-  .pub { grid-template-columns: 1fr; gap: 0.3rem; }
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
   .paper > summary { padding: 1.1rem 3.6rem 1.1rem 1.1rem; }
   .paper__body { padding: 0.25rem 1.1rem 1.5rem; }
   .paper__table tbody th { width: 34%; }
+  .microscopy { padding: 1.05rem; max-width: 100%; overflow: hidden; }
+  .microscopy__grid { grid-template-columns: minmax(0, 1fr); gap: 0.95rem; }
+  .mplate__body { padding: 0.95rem 1rem; }
   .photo-wall { columns: 2; column-gap: 0.65rem; }
   .photo-wall figure { margin-bottom: 0.65rem; }
   .tokyo-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 0.65rem; }
@@ -1228,5 +1414,5 @@ p:last-child { margin-bottom: 0; }
   .tk--c { grid-column: 2; }
   .tk--d { grid-column: 1 / -1; }
 }
-@media print { .paper { display: none !important; } }
+@media print { .paper, .microscopy, #plateModal { display: none !important; } }
 @media (max-width: 760px) { .portrait-meta { font-size: 0.78rem; flex-wrap: wrap; } }
