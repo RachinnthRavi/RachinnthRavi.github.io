@@ -663,138 +663,52 @@
           </div>
         </div>
 
-        <!-- Cellular & Confocal Microscopy Portfolio -->
-        <div class="microscopy" id="microscopy">
-          <div class="microscopy__head">
-            <div>
-              <h3>Cellular &amp; confocal microscopy portfolio</h3>
-              <p>
-                Representative live-cell and fixed spinning-disk confocal micrographs from my bench work at the
-                University of Oxford, spanning human iPSC neuronal differentiation, disease-model cell culture,
-                immunohistochemistry, and multi-modal transfection (lipofectamine, electroporation, and viral
-                transduction).
-              </p>
+        <!-- Cellular & Confocal Microscopy Dossier (images load only on explicit inspection) -->
+        <div class="microscopy-dossier" id="microscopy">
+          <div class="microscopy-dossier__main">
+            <div class="dossier__meta">
+              <span class="laurel-badge">Bench Dossier · 5 Confocal Plates</span>
+              <span>WCHG / NDM · University of Oxford</span>
             </div>
+            <h3>Cellular &amp; confocal microscopy portfolio</h3>
+            <p>
+              Representative fixed immunohistochemistry and live spinning-disk confocal micrographs from my bench work
+              in the Milosevic Group — spanning Day 50 human iPSC-derived dopaminergic neurons (MAP2 / TH), lysosomal
+              and autophagosomal morphology (LAMP1-EGFP / LC3-mRFP), active cathepsin proteolysis (Magic Red), TFEB-EGFP
+              nuclear translocation, and mitochondrial network architecture (Mito-mCherry).
+            </p>
             <p class="microscopy__notice">
               Unpublished research micrographs · Copyright rests with the University of Oxford (Milosevic Group, WCHG /
-              NDM). Shared for illustrative portfolio review only; downloading and reproduction are disabled.
+              NDM). Hidden from default page view and shared for illustrative portfolio review only; downloading and
+              reproduction are disabled.
             </p>
+            <div class="microscopy-dossier__actions">
+              <button type="button" class="btn btn--primary btn--sm" data-plate="fig1">Inspect microscopy dossier (5 plates)</button>
+            </div>
           </div>
 
-          <!-- Featured Plate: Figure 1 -->
-          <figure class="mplate mplate--lead">
-            <div class="mplate__stage protect" data-plate="fig1">
-              <img src="assets/img/microscopy/fig1-ipsc-dopaminergic-neurons.jpg"
-                alt="iPSC-derived human dopaminergic neurons stained for MAP2 in green, tyrosine hydroxylase in far-red, and Hoechst nuclear stain in blue"
-                loading="lazy" draggable="false" width="1280" height="999" />
-              <div class="wm" aria-hidden="true"></div>
-            </div>
-            <figcaption class="mplate__body">
-              <h4>Figure 1 · iPSC-derived human dopaminergic neurons</h4>
-              <div class="mplate__channels" aria-label="Imaging wavelengths and markers">
-                <span>Fixed IHC</span>
-                <span><i class="ch-dot ch-dot--488"></i>488 nm · MAP2</span>
-                <span><i class="ch-dot ch-dot--640"></i>640 nm · TH</span>
-                <span><i class="ch-dot ch-dot--355"></i>355 nm · Hoechst / DAPI</span>
-              </div>
-              <p>
-                Human iPSC-derived dopaminergic neuronal networks immunostained using complementary mouse and rat
-                antibodies against dendritic MAP2 (green) and tyrosine hydroxylase (far-red), counterstained for
-                nuclear bodies.
-              </p>
-              <button type="button" class="mplate__zoom" data-plate="fig1">Inspect plate</button>
-            </figcaption>
-          </figure>
-
-          <!-- Paired Organelle & Signalling Plates: Figures 2–5 -->
-          <div class="microscopy__grid">
-            <figure class="mplate">
-              <div class="mplate__stage protect" data-plate="fig2">
-                <img src="assets/img/microscopy/fig2-lamp1-lc3-autophagy.jpg"
-                  alt="Side-by-side live spinning-disk confocal micrographs of disease-model MEFs transfected with LAMP1-EGFP and LC3-mRFP with Hoechst nuclear stain"
-                  loading="lazy" draggable="false" width="1252" height="650" />
-                <div class="wm" aria-hidden="true"></div>
-              </div>
-              <figcaption class="mplate__body">
-                <h4>Figure 2 · Lysosomal &amp; autophagosomal dysfunction</h4>
-                <div class="mplate__channels">
-                  <span>Live spinning-disk</span>
-                  <span><i class="ch-dot ch-dot--488"></i>488 nm · LAMP1-EGFP</span>
-                  <span><i class="ch-dot ch-dot--532"></i>532 nm · LC3-mRFP</span>
-                  <span><i class="ch-dot ch-dot--355"></i>355 nm · Hoechst</span>
-                </div>
-                <p>
-                  Disease-model MEFs exhibiting enlarged, dysfunctional lysosomal and autophagosomal morphology and
-                  physiology under live confocal microscopy.
-                </p>
-                <button type="button" class="mplate__zoom" data-plate="fig2">Inspect plate</button>
-              </figcaption>
-            </figure>
-
-            <figure class="mplate">
-              <div class="mplate__stage protect" data-plate="fig3">
-                <img src="assets/img/microscopy/fig3-magic-red-cathepsins.jpg"
-                  alt="Side-by-side live spinning-disk confocal micrographs of disease-model MEFs stained with Magic Red Cresyl Violet for active cathepsins and Hoechst"
-                  loading="lazy" draggable="false" width="1252" height="650" />
-                <div class="wm" aria-hidden="true"></div>
-              </div>
-              <figcaption class="mplate__body">
-                <h4>Figure 3 · Active lysosomal cathepsins (Magic Red)</h4>
-                <div class="mplate__channels">
-                  <span>Live spinning-disk</span>
-                  <span><i class="ch-dot ch-dot--532"></i>532 nm · Cresyl Violet</span>
-                  <span><i class="ch-dot ch-dot--355"></i>355 nm · Hoechst</span>
-                </div>
-                <p>
-                  Functional proteolytic readout of lysosomal cathepsin activity in disease-model MEFs stained with
-                  Magic Red (Cresyl Violet) alongside Hoechst nuclear counterstain.
-                </p>
-                <button type="button" class="mplate__zoom" data-plate="fig3">Inspect plate</button>
-              </figcaption>
-            </figure>
-
-            <figure class="mplate">
-              <div class="mplate__stage protect" data-plate="fig4">
-                <img src="assets/img/microscopy/fig4-tfeb-egfp-translocation.jpg"
-                  alt="Side-by-side live spinning-disk confocal micrographs of disease-model MEFs transfected with TFEB-EGFP showing nuclear translocation on the left and cytosolic localisation on the right"
-                  loading="lazy" draggable="false" width="1252" height="650" />
-                <div class="wm" aria-hidden="true"></div>
-              </div>
-              <figcaption class="mplate__body">
-                <h4>Figure 4 · TFEB nuclear translocation (TFEB-EGFP)</h4>
-                <div class="mplate__channels">
-                  <span>Live spinning-disk</span>
-                  <span><i class="ch-dot ch-dot--488"></i>488 nm · TFEB-EGFP</span>
-                  <span><i class="ch-dot ch-dot--355"></i>355 nm · Hoechst</span>
-                </div>
-                <p>
-                  Disease-model MEFs transfected with TFEB-EGFP, contrasting nuclear translocation (left) against
-                  cytosolic retention (right) during dysregulated lysosomal signalling.
-                </p>
-                <button type="button" class="mplate__zoom" data-plate="fig4">Inspect plate</button>
-              </figcaption>
-            </figure>
-
-            <figure class="mplate">
-              <div class="mplate__stage protect" data-plate="fig5">
-                <img src="assets/img/microscopy/fig5-mito-mcherry-network.jpg"
-                  alt="Side-by-side live spinning-disk confocal micrographs of disease-model MEFs transfected with Mito-mCherry showing mitochondrial network morphology"
-                  loading="lazy" draggable="false" width="1252" height="650" />
-                <div class="wm" aria-hidden="true"></div>
-              </div>
-              <figcaption class="mplate__body">
-                <h4>Figure 5 · Mitochondrial network morphology (Mito-mCherry)</h4>
-                <div class="mplate__channels">
-                  <span>Live spinning-disk</span>
-                  <span><i class="ch-dot ch-dot--532"></i>532 nm · Mito-mCherry</span>
-                </div>
-                <p>
-                  Live spinning-disk confocal imaging of mitochondrial surface marker Mito-mCherry resolving tubular
-                  and perinuclear mitochondrial networks in disease-model MEFs.
-                </p>
-                <button type="button" class="mplate__zoom" data-plate="fig5">Inspect plate</button>
-              </figcaption>
-            </figure>
+          <div class="microscopy-dossier__index" aria-label="Included microscopy plates">
+            <span class="microscopy-dossier__label">Plates inside dossier</span>
+            <button type="button" class="mplate-pill" data-plate="fig1">
+              <b>Fig. 1 · iPSC dopaminergic neurons</b>
+              <span>Fixed IHC · 488 MAP2 · 640 TH · 355 Hoechst</span>
+            </button>
+            <button type="button" class="mplate-pill" data-plate="fig2">
+              <b>Fig. 2 · Lysosomal &amp; autophagosomal dysfunction</b>
+              <span>Live spinning-disk · LAMP1-EGFP · LC3-mRFP</span>
+            </button>
+            <button type="button" class="mplate-pill" data-plate="fig3">
+              <b>Fig. 3 · Active cathepsins (Magic Red)</b>
+              <span>Live spinning-disk · 532 Cresyl Violet</span>
+            </button>
+            <button type="button" class="mplate-pill" data-plate="fig4">
+              <b>Fig. 4 · TFEB nuclear translocation</b>
+              <span>Live spinning-disk · 488 TFEB-EGFP</span>
+            </button>
+            <button type="button" class="mplate-pill" data-plate="fig5">
+              <b>Fig. 5 · Mitochondrial network morphology</b>
+              <span>Live spinning-disk · 532 Mito-mCherry</span>
+            </button>
           </div>
         </div>
 

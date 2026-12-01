@@ -1742,3 +1742,103 @@ p:last-child { margin-bottom: 0; }
   .case__metrics { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
   .case__flow { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Inspect-Only Confocal Microscopy Dossier ---------- */
+.microscopy-dossier {
+  margin-top: 1.5rem;
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem 2.25rem;
+  align-items: start;
+}
+.microscopy-dossier__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.microscopy-dossier__main h3 {
+  font-size: clamp(1.32rem, 2.1vw, 1.62rem);
+}
+.microscopy-dossier__main p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.62;
+  margin: 0;
+}
+.microscopy-dossier__actions {
+  padding-top: 0.35rem;
+}
+.microscopy-dossier__index {
+  border-left: 1px solid var(--line);
+  padding-left: 1.85rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.microscopy-dossier__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 0.15rem;
+}
+.mplate-pill {
+  text-align: left;
+  padding: 0.62rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.mplate-pill:hover {
+  border-color: var(--oxford);
+}
+.mplate-pill b {
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+.mplate-pill span {
+  font-size: 0.77rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.plate-modal__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.95rem;
+  padding-right: 2.5rem;
+}
+.plate-modal__foot {
+  margin-top: 0.95rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.plate-modal__foot .plate-modal__credit {
+  margin-top: 0;
+  flex: 1 1 320px;
+}
+.plate-modal__pager {
+  display: flex;
+  gap: 0.45rem;
+}
+@media (max-width: 1024px) {
+  .microscopy-dossier { grid-template-columns: minmax(0, 1fr); }
+  .microscopy-dossier__index { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 1.25rem; }
+}
+@media (max-width: 760px) {
+  .microscopy-dossier { padding: 1.2rem; }
+}
+@media print {
+  .microscopy-dossier { display: none !important; }
+}

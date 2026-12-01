@@ -531,24 +531,56 @@ const PATHWAY = {
   document.addEventListener("dragstart", (e) => { if (e.target.closest(".protect")) e.preventDefault(); });
 
   const plateModal = $("#plateModal");
+  const plateKeys = Object.keys(PLATES);
+  let activePlateKey = "fig1";
+  const renderPlateDossier = (key) => {
+    const p = PLATES[key];
+    if (!p) return;
+    activePlateKey = key;
+    const idx = plateKeys.indexOf(key);
+    $("#plateBody").innerHTML = `
+      <div class="plate-modal__tabs" role="tablist" aria-label="Confocal microscopy plates">
+        ${plateKeys
+          .map(
+            (k, i) =>
+              `<button type="button" role="tab" class="ptab ${k === key ? "is-active" : ""}" data-switch-plate="${k}" aria-selected="${k === key}">Fig. ${i + 1}</button>`
+          )
+          .join("")}
+      </div>
+      <span class="laurel-badge">${p.tag}</span>
+      <h2 id="plateTitle">${p.title}</h2>
+      <div class="mplate__channels" style="margin-top:0.65rem">${p.channels.map((c) => `<span>${c}</span>`).join("")}</div>
+      <div class="plate-modal__stage protect">
+        <img src="${p.src}" alt="${p.alt}" draggable="false" />
+        <div class="wm" aria-hidden="true"></div>
+      </div>
+      <p class="plate-modal__caption">${p.caption}</p>
+      <div class="plate-modal__foot">
+        <p class="plate-modal__credit">Unpublished research micrograph · Copyright rests with the University of Oxford (Milosevic Group, WCHG / NDM). Illustrative portfolio review only; do not download or reproduce.</p>
+        <div class="plate-modal__pager">
+          <button type="button" class="btn btn--ghost btn--sm" data-switch-plate="${plateKeys[(idx - 1 + plateKeys.length) % plateKeys.length]}">Previous plate</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-switch-plate="${plateKeys[(idx + 1) % plateKeys.length]}">Next plate</button>
+        </div>
+      </div>`;
+
+    $$("[data-switch-plate]", $("#plateBody")).forEach((btn) =>
+      btn.addEventListener("click", () => renderPlateDossier(btn.dataset.switchPlate))
+    );
+  };
+
   if (plateModal) {
     $$("[data-plate]").forEach((el) =>
       el.addEventListener("click", () => {
-        const p = PLATES[el.dataset.plate];
-        if (!p) return;
-        $("#plateBody").innerHTML = `
-          <span class="laurel-badge">${p.tag}</span>
-          <h2 id="plateTitle">${p.title}</h2>
-          <div class="mplate__channels" style="margin-top:0.65rem">${p.channels.map((c) => `<span>${c}</span>`).join("")}</div>
-          <div class="plate-modal__stage protect">
-            <img src="${p.src}" alt="${p.alt}" draggable="false" />
-            <div class="wm" aria-hidden="true"></div>
-          </div>
-          <p class="plate-modal__caption">${p.caption}</p>
-          <p class="plate-modal__credit">Unpublished research micrograph · Copyright rests with the University of Oxford (Milosevic Group, WCHG / NDM). Illustrative portfolio review only; do not download or reproduce.</p>`;
+        renderPlateDossier(el.dataset.plate || "fig1");
         openModal(plateModal);
       })
     );
+    addEventListener("keydown", (e) => {
+      if (plateModal.hidden) return;
+      const idx = plateKeys.indexOf(activePlateKey);
+      if (e.key === "ArrowRight") renderPlateDossier(plateKeys[(idx + 1) % plateKeys.length]);
+      if (e.key === "ArrowLeft") renderPlateDossier(plateKeys[(idx - 1 + plateKeys.length) % plateKeys.length]);
+    });
   }
 
   /* ---------- Oxford Pathway SVG Animation ---------- */
