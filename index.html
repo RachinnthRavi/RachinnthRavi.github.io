@@ -39,6 +39,7 @@
         <span class="brand__name">Rachinnth Ravichandran</span>
       </a>
       <nav class="nav__links" aria-label="Primary">
+        <a href="#scdm">SCDM 2026</a>
         <a href="#work">Selected Work</a>
         <a href="#standards">Standards</a>
         <a href="#oxford">Oxford</a>
@@ -76,12 +77,14 @@
           <p class="lede">
             I started at the bench at Oxford’s Nuffield Department of Medicine — running high-throughput compound
             screens with Bayer Pharmaceuticals and studying lysosomal signalling in human iPSC-derived neurons — before
-            moving into clinical AI. Today at Saama Technologies, I specialize in CDISC Biomedical Concepts (BC) and
-            USDM protocol digitization, architect biomedical knowledge graphs across SNOMED CT, UMLS, and MedDRA, and
-            design clinical logic for agentic anomaly detection.
+            moving into clinical AI. Today, as a Pharmacologist &amp; Research Engineer at Saama Technologies, I
+            architect standards-native platforms across CDISC Biomedical Concepts, Contextual BCs (CxBCs), USDM, and
+            SADM — powering back-to-back CDISC AI Innovation Challenge wins with the Smart Biomedical Concepts Suite
+            (2025) and Smart ClinSAP (2026).
           </p>
           <div class="hero__cta">
             <a href="#work" class="btn btn--primary">View selected work</a>
+            <a href="#scdm" class="btn btn--ghost">SCDM 2026 talk &amp; hackathon</a>
             <a href="assets/Rachinnth_Ravichandran_CV.pdf" class="btn btn--ghost" target="_blank"
               rel="noopener">Download CV</a>
             <a href="assets/rachinnth-ravichandran.vcf" class="btn btn--quiet" download>Save contact</a>
@@ -89,7 +92,7 @@
           <dl class="credentials" aria-label="Core credentials">
             <div class="cred cred--laurel">
               <dt>2× Winner (2025 &amp; 2026)</dt>
-              <dd>CDISC AI Innovation Challenge — consecutive 1st-place finishes</dd>
+              <dd>CDISC AI Innovation Challenge — Smart BC Suite &amp; Smart ClinSAP</dd>
             </div>
             <div class="cred">
               <dt>Reviewer, CDISC USDM Handbook 2</dt>
@@ -110,9 +113,79 @@
           <figcaption class="portrait-meta">
             <span>Chennai, India</span>
             <span class="sep">·</span>
-            <span>Attending SCDM</span>
+            <a href="#scdm" class="portrait-meta__link">Speaking at SCDM 2026 · Bengaluru</a>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- ============ SCDM 2026 SPOTLIGHT ============ -->
+    <section class="section" id="scdm">
+      <div class="wrap">
+        <div class="scdm-head">
+          <div class="section__intro">
+            <h2>SCDM 2026 India Annual Conference</h2>
+            <p>Speaking in the Cross Functional Collaboration track and competing in the SCDM Accelerator Hackathon on connected clinical data fabrics.</p>
+          </div>
+          <div class="scdm-stamp">
+            <span class="laurel-badge">3 – 5 December 2026 · Bengaluru, India</span>
+          </div>
+        </div>
+
+        <div class="scdm-grid">
+          <!-- Speaker Session Card -->
+          <article class="scdm-card scdm-card--session">
+            <figure class="scdm-banner">
+              <img src="assets/img/scdm-2026-session.jpg" alt="SCDM 2026 India Annual Conference Session SESS-22 speaker banner featuring Rachinnth Ravichandran" loading="lazy" width="1920" height="1080" />
+            </figure>
+            <div class="scdm-card__body">
+              <div class="dossier__meta">
+                <span class="laurel-badge">Speaker · SESS – 22</span>
+                <span>Track: Cross Functional Collaboration</span>
+              </div>
+              <h3>Bridging the Interpretation Gap: Operationalizing CDISC Biomedical Concepts for Unbroken Traceability</h3>
+              <p>
+                How multi-tiered agentic orchestration and CDISC Biomedical Concepts compress weeks of manual protocol-to-build translation into days — establishing a continuous “Golden Thread” across CDASH, SDTM, ODM-XML eCRFs, and executable Data Quality rules.
+              </p>
+              <div class="scdm-card__actions">
+                <button class="btn btn--ghost btn--sm" data-case="sbc">Inspect Smart BC Suite &amp; poster</button>
+                <a class="btn btn--quiet btn--sm" href="mailto:rachinnth.ravi@gmail.com?subject=Connecting%20at%20SCDM%202026%20Bengaluru">Connect in Bengaluru</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Accelerator Hackathon Card -->
+          <article class="scdm-card scdm-card--hack">
+            <div class="dossier__meta">
+              <span class="laurel-badge">SCDM Accelerator Hackathon</span>
+              <span>Theme 01 · Connected Data Fabric</span>
+            </div>
+            <h3>The CxBCs: Tag Once, Trace Everywhere</h3>
+            <p class="scdm-sub">Contextual Biomedical Concepts (CxBCs) as the shared governed layer between protocol text and study execution.</p>
+            <p>
+              With 76% of clinical protocols requiring at least one substantial amendment (Tufts CSDD, 2024), isolated CRF, edit-check, and RBQM builds break lineage when study windows or eligibility rules change. CxBCs retain the standard CDISC BC core while extending it with seven operational properties — projecting a single versioned protocol graph through sponsor-configurable Function Ontology Lenses.
+            </p>
+
+            <dl class="cxbc-strip" aria-label="CxBC architecture layers">
+              <div>
+                <dt>7 Context Extensions</dt>
+                <dd>Population, Timing, Condition, Expected Values, Criticality, typed Links, and exact sentence Source.</dd>
+              </div>
+              <div>
+                <dt>3 Function Lenses</dt>
+                <dd>CRF Lens (ODM eCRF / mock aCRF), DQ Lens (executable checks), and RBQM Lens (CTQs, KRIs &amp; QTLs).</dd>
+              </div>
+              <div>
+                <dt>Governed Runtime &amp; MCP</dt>
+                <dd>Read-only MCP server for approved agents plus Precision / Recall / F1 scoring against gold-standard CxBCs.</dd>
+              </div>
+            </dl>
+
+            <div class="scdm-card__actions">
+              <button class="btn btn--ghost btn--sm" data-case="thread">Inspect CxBC architecture &amp; lineage trace</button>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -121,32 +194,58 @@
       <div class="wrap">
         <div class="section__intro">
           <h2>Selected clinical AI and data architecture work</h2>
-          <p>Systems I have designed as Subject Matter Expert at Saama Technologies, alongside work with the CDISC
-            consortium. Select an entry for the problem, my contribution and the outcome.</p>
+          <p>Systems I have designed as Pharmacologist &amp; Research Engineer at Saama Technologies, alongside work with the CDISC
+            consortium. Select an entry for the problem, architecture, visual artefacts and outcomes.</p>
+        </div>
+
+        <!-- Flagship CDISC Challenge Winners -->
+        <div class="flagship-grid">
+          <div class="flagship" role="region" aria-label="Smart ClinSAP 2026 CDISC Winner">
+            <div class="dossier__meta">
+              <span class="laurel-badge">1st place · CDISC AI Challenge 2026</span>
+              <span>USDM · SADM · SAS / R</span>
+            </div>
+            <h3>Smart ClinSAP &amp; Study Analysis Definition Model (SADM)</h3>
+            <p>
+              Eliminates the 4–12 week Statistical Analysis Plan bottleneck by extracting protocols into CDISC USDM, translating clinical study designs into machine-readable statistical rules via SADM (“The USDM Sibling” aligning ICH E9(R1), TransCelerate, and CDISC eSAP / AC/DC), and driving reviewer-ready SAPs alongside executable SAS and R scripts with 100% traceability.
+            </p>
+            <dl class="metric-row">
+              <div><dt>15k+ / 25k+</dt><dd>KG nodes &amp; edges</dd></div>
+              <div><dt>100 Pairs</dt><dd>Historical Protocol–SAP corpus</dd></div>
+              <div><dt>4–12 wks → Days</dt><dd>Zero-touch SAP &amp; SAS/R</dd></div>
+            </dl>
+            <div class="flagship__footer">
+              <button class="btn btn--primary btn--sm" data-case="clinsap">Read technical dossier</button>
+              <a class="btn btn--ghost btn--sm" href="#clinsapVideo">Watch demo below</a>
+              <a class="btn btn--quiet btn--sm" href="https://murugeshmarvel.github.io/Smart-ClinSAP-Doc/#overview" target="_blank" rel="noopener">Documentation</a>
+            </div>
+          </div>
+
+          <div class="flagship" role="region" aria-label="Smart Biomedical Concepts Suite 2025 CDISC Winner">
+            <div class="dossier__meta">
+              <span class="laurel-badge">1st place · CDISC AI Challenge 2025</span>
+              <span>Use Case 2 · BC Acceleration</span>
+            </div>
+            <h3>Smart Biomedical Concepts Suite — “The Golden Thread”</h3>
+            <p>
+              Multi-tiered agentic framework turning unstructured trial protocols into conformant SDTM Dataset Specializations, CDASHIG v2.3 horizontal logs, ODM-XML eCRFs, WHO Drug / MedDRA / LOINC mappings, and cross-domain executable Data Quality rules.
+            </p>
+            <button class="flagship__thumb" data-case="sbc" aria-label="Inspect Smart Biomedical Concepts Suite UI and 4-stage pipeline">
+              <img src="assets/img/sbc-suite-ui.jpg" alt="Smart Biomedical Concepts Suite interface showing end-to-end BC_CM_VTE_PROPH mapping for study INCMOR 0208-301" loading="lazy" width="1500" height="1417" />
+              <span class="flagship__thumb-cap">Live artefact view · INCMOR 0208-301 (§6.6.7 VTE Prophylaxis) — Click to inspect UI &amp; 4-stage pipeline</span>
+            </button>
+            <dl class="metric-row">
+              <div><dt>60–70%</dt><dd>Faster study start-up</dd></div>
+              <div><dt>&gt;90%</dt><dd>Initial terminology accuracy</dd></div>
+              <div><dt>40–50 hrs</dt><dd>Saved per study build</dd></div>
+            </dl>
+            <div class="flagship__footer">
+              <button class="btn btn--primary btn--sm" data-case="sbc">Inspect UI &amp; 4-stage pipeline</button>
+            </div>
+          </div>
         </div>
 
         <div class="dossier-grid">
-          <button class="dossier dossier--lead" data-case="cdisc">
-            <div class="dossier__left">
-              <div class="dossier__meta">
-                <span class="laurel-badge">1st place · 2025 &amp; 2026</span>
-                <span>CDISC</span>
-              </div>
-              <h3>Back-to-back winner: CDISC AI Innovation Challenge</h3>
-              <p>Led clinical architecture and product validation across consecutive first-place finishes in 2025 and
-                2026, turning complex clinical standards problems into working AI tools.</p>
-            </div>
-            <div class="dossier__right">
-              <div class="dossier__tags">
-                <span>CDISC Biomedical Concepts</span>
-                <span>USDM</span>
-                <span>Clinical data identification</span>
-                <span>Python proof of concept</span>
-              </div>
-              <span class="dossier__open">Read dossier</span>
-            </div>
-          </button>
-
           <button class="dossier" data-case="pipeline">
             <div class="dossier__meta"><span>Protocol digitisation</span></div>
             <h3>Protocol Intelligence Platform</h3>
@@ -164,39 +263,38 @@
           </button>
 
           <button class="dossier" data-case="thread">
-            <div class="dossier__meta"><span>SCDM AI Hackathon</span></div>
-            <h3>The Golden Thread</h3>
-            <p>Tag a protocol once as contextual biomedical concepts, then trace every downstream risk, form and data
-              check back to the sentence it came from.</p>
+            <div class="dossier__meta"><span>SCDM Accelerator Hackathon</span></div>
+            <h3>The CxBCs: Tag Once, Trace Everywhere</h3>
+            <p>Extend CDISC Biomedical Concepts with seven context properties and Function Ontology Lenses (CRF, DQ, RBQM) so every form, check and KRI traces back to the exact protocol sentence.</p>
             <span class="dossier__open">Read dossier</span>
           </button>
 
           <button class="dossier" data-case="kg">
             <div class="dossier__meta"><span>Knowledge representation</span></div>
             <h3>Multi-ontology biomedical knowledge graph</h3>
-            <p>Knowledge graphs reconciling SNOMED CT, UMLS and MedDRA into one reasoning layer for a clinical AI
-              platform.</p>
+            <p>Knowledge graphs reconciling SNOMED CT, UMLS, MedDRA, LOINC and WHODrug into one reasoning layer for clinical AI
+              platforms.</p>
             <span class="dossier__open">Read dossier</span>
           </button>
 
           <button class="dossier" data-case="agentic">
             <div class="dossier__meta"><span>Agentic systems</span></div>
             <h3>Clinical logic for agentic anomaly detection</h3>
-            <p>Clinical reasoning pipelines in a Smart Biomedical Concepts Suite that became a core part of Saama's
+            <p>Clinical reasoning pipelines in the Smart Biomedical Concepts Suite that became a core part of Saama's
               first agentic framework.</p>
             <span class="dossier__open">Read dossier</span>
           </button>
 
           <button class="dossier" data-case="golden">
-            <div class="dossier__meta"><span>Model evaluation</span></div>
+            <div class="dossier__meta"><span>Model evaluation &amp; governance</span></div>
             <h3>Golden datasets and clinical validation</h3>
-            <p>Gold-standard clinical benchmark sets, with manual expert review of in-house model output for strict
+            <p>Gold-standard clinical benchmark sets and Precision / Recall / F1 scoring harnesses holding in-house models to strict
               clinical accuracy.</p>
             <span class="dossier__open">Read dossier</span>
           </button>
         </div>
 
-        <div class="video">
+        <div class="video" id="clinsapVideo">
           <div class="video__frame" id="ytFrame" data-yt="MNrXhhSurBw">
             <button class="video__play" id="ytPlay" aria-label="Play video: SmartClinSAP">
               <img src="https://i.ytimg.com/vi/MNrXhhSurBw/hqdefault.jpg" alt="" loading="lazy" width="480" height="360" />
@@ -204,9 +302,14 @@
             </button>
           </div>
           <div class="video__text">
-            <h3>SmartClinSAP</h3>
-            <p>Our entry to the CDISC AI Innovation Challenge 2026: AI-driven generation of statistical analysis plans, built on SADM. Published by Saama Research.</p>
-            <a href="https://youtu.be/MNrXhhSurBw" target="_blank" rel="noopener">Watch on YouTube</a>
+            <span class="laurel-badge" style="margin-bottom:0.55rem">CDISC AI Innovation Challenge 2026 Winner</span>
+            <h3>Smart ClinSAP</h3>
+            <p>AI-driven Statistical Analysis Plans and zero-touch SAS/R scripting built on CDISC USDM, SADM, and a custom Orchestration Knowledge Graph (>15,000 nodes &amp; 25,000 edges across 100 historical Protocol–SAP pairs). Published by Saama Research.</p>
+            <div class="video__links">
+              <a href="https://www.youtube.com/watch?v=MNrXhhSurBw" target="_blank" rel="noopener">Watch on YouTube</a>
+              <span class="sep">·</span>
+              <a href="https://murugeshmarvel.github.io/Smart-ClinSAP-Doc/#overview" target="_blank" rel="noopener">Documentation, user flow &amp; validation reports</a>
+            </div>
           </div>
         </div>
       </div>
@@ -774,10 +877,9 @@
               <li class="tl">
                 <span class="tl__when">Mar 2025 – Present</span>
                 <div class="tl__body">
-                  <h3>Subject Matter Expert – Consultant</h3>
+                  <h3>Pharmacologist &amp; Research Engineer</h3>
                   <p class="tl__org">Saama Technologies · Chennai</p>
-                  <p>CDISC Biomedical Concepts, USDM protocol digitization, multi-ontology biomedical knowledge graphs,
-                    agentic anomaly detection logic, and golden dataset evaluation.</p>
+                  <p>Architecting Smart ClinSAP &amp; SADM, the Smart Biomedical Concepts Suite, Contextual BCs (CxBCs) &amp; Function Ontology Lenses, USDM protocol digitization, multi-ontology biomedical knowledge graphs, agentic anomaly detection logic, and golden dataset scoring harnesses.</p>
                 </div>
               </li>
               <li class="tl">
@@ -821,10 +923,24 @@
             <h2>Honors &amp; certifications</h2>
             <ul class="honors">
               <li class="honor honor--featured">
-                <span class="honor__yr">2025 &amp; 2026</span>
+                <span class="honor__yr">2026</span>
                 <div>
-                  <b>1st Place Winner (Consecutive) — CDISC AI Innovation Challenge</b>
-                  <p>Two-time winner recognized for clinical data identification and standards-driven AI innovation.</p>
+                  <b>1st Place Winner — CDISC AI Innovation Challenge (Smart ClinSAP)</b>
+                  <p>Automated Statistical Analysis Plans and executable SAS/R code via USDM, SADM, and a 15,000-node Orchestration Knowledge Graph.</p>
+                </div>
+              </li>
+              <li class="honor honor--featured">
+                <span class="honor__yr">Dec 2026</span>
+                <div>
+                  <b>Speaker (SESS – 22) &amp; Accelerator Hackathon — SCDM India Annual Conference</b>
+                  <p>Presenting on operationalizing CDISC Biomedical Concepts in Bengaluru and building Contextual Biomedical Concepts (CxBCs) for the Connected Data Fabric track.</p>
+                </div>
+              </li>
+              <li class="honor honor--featured">
+                <span class="honor__yr">2025</span>
+                <div>
+                  <b>1st Place Winner — CDISC AI Innovation Challenge (Smart BC Suite)</b>
+                  <p>Use Case 2: Biomedical Concept Acceleration — establishing an end-to-end “Golden Thread” from protocol text to CDASH, SDTM, ODM-XML, and DQ rules.</p>
                 </div>
               </li>
               <li class="honor honor--featured">

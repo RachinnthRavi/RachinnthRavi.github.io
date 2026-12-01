@@ -1416,3 +1416,329 @@ p:last-child { margin-bottom: 0; }
 }
 @media print { .paper, .microscopy, #plateModal { display: none !important; } }
 @media (max-width: 760px) { .portrait-meta { font-size: 0.78rem; flex-wrap: wrap; } }
+
+/* ==========================================================================
+   Additions: SCDM 2026 Spotlight, Flagship Showcases & Rich Dossier Modals
+   ========================================================================== */
+.btn--sm {
+  min-height: 38px;
+  padding: 0.5rem 0.98rem;
+  font-size: 0.84rem;
+}
+.portrait-meta {
+  flex-wrap: wrap;
+}
+.portrait-meta__link {
+  color: var(--brass);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--brass-border);
+}
+.portrait-meta__link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--brass);
+}
+
+/* ---------- SCDM 2026 Spotlight ---------- */
+.scdm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.scdm-head .section__intro {
+  margin-bottom: 0;
+}
+.scdm-stamp {
+  padding-top: 0.25rem;
+}
+.scdm-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+.scdm-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.scdm-card--session {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.scdm-banner {
+  margin: 0;
+  padding: 0.75rem 0.75rem 0;
+  background: var(--surface-tint);
+  border-bottom: 1px solid var(--line);
+}
+.scdm-banner img {
+  width: 100%;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.scdm-card__body {
+  padding: 1.45rem 1.55rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  flex: 1;
+}
+.scdm-card h3 {
+  font-size: clamp(1.28rem, 1.9vw, 1.5rem);
+  line-height: 1.24;
+}
+.scdm-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin-bottom: 0.1rem;
+}
+.scdm-card p {
+  font-size: 0.93rem;
+  color: var(--muted);
+  line-height: 1.62;
+}
+.cxbc-strip {
+  margin: 0.35rem 0 0.25rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 0.75rem;
+}
+.cxbc-strip dt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.12rem;
+}
+.cxbc-strip dd {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.scdm-card__actions {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+/* ---------- Flagship Showcases ---------- */
+.flagship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.flagship {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 2.6vw, 1.95rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.flagship h3 {
+  font-size: clamp(1.35rem, 2vw, 1.62rem);
+}
+.flagship p {
+  font-size: 0.94rem;
+  color: var(--muted);
+  line-height: 1.62;
+}
+.flagship__thumb {
+  margin: 0.25rem 0;
+  padding: 0;
+  text-align: left;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+  transition: border-color 0.2s var(--ease);
+}
+.flagship__thumb:hover {
+  border-color: var(--oxford);
+}
+.flagship__thumb img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  object-position: top center;
+}
+.flagship__thumb-cap {
+  display: block;
+  padding: 0.52rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.flagship__thumb:hover .flagship__thumb-cap {
+  color: var(--ink);
+}
+.metric-row {
+  margin: 0.2rem 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.metric-row dt {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin-bottom: 0.15rem;
+}
+.metric-row dd {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+.flagship__footer {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.video__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* ---------- Rich Dossier Modals ---------- */
+.modal__panel--wide {
+  width: min(920px, 100%);
+}
+.case__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+.case__metrics {
+  margin: 1.15rem 0 0;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.case__metrics dt {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  margin-bottom: 0.15rem;
+}
+.case__metrics dd {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+.case__media {
+  margin-top: 1.15rem;
+}
+.case__ftabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+.case__fig {
+  margin: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-tint);
+}
+.case__fig a {
+  display: block;
+  background: #FFFFFF;
+}
+.case__fig img {
+  width: 100%;
+  max-height: 540px;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.case__fig figcaption {
+  padding: 0.75rem 1rem;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.52;
+  border-top: 1px solid var(--line);
+}
+.case__flow {
+  margin-top: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.case__step {
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.case__step-num {
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--brass);
+  font-variant-numeric: tabular-nums;
+}
+.case__step b {
+  font-size: 0.86rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.case__step span:last-child {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+@media (max-width: 1024px) {
+  .scdm-grid { grid-template-columns: minmax(0, 1fr); }
+  .flagship-grid { grid-template-columns: minmax(0, 1fr); }
+  .case__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .scdm-card, .scdm-card__body, .flagship { padding: 1.2rem; }
+  .scdm-card--session { padding: 0; }
+  .metric-row { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
+  .case__metrics { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
+  .case__flow { grid-template-columns: minmax(0, 1fr); }
+}

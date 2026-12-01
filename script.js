@@ -60,19 +60,76 @@ const PLATES = {
    Case study dossiers
    ========================================================== */
 const CASES = {
-  cdisc: {
-    tag: "1st place · CDISC AI Innovation Challenge (2025 & 2026)",
-    title: "Consecutive first-place wins at the CDISC AI Innovation Challenge",
+  clinsap: {
+    wide: true,
+    tag: "1st place · CDISC AI Innovation Challenge 2026",
+    title: "Smart ClinSAP & Study Analysis Definition Model (SADM)",
+    metrics: [
+      { val: "4–12 wks → Days", lbl: "SAP & code turnaround" },
+      { val: "15,000+ / 25,000+", lbl: "Orchestration KG nodes & edges" },
+      { val: "100 Pairs", lbl: "Historical Protocol–SAP corpus" },
+      { val: "100%", lbl: "Protocol-to-code traceability" },
+    ],
+    links: [
+      { label: "Watch official 2026 submission (YouTube)", url: "https://www.youtube.com/watch?v=MNrXhhSurBw", primary: true },
+      { label: "Documentation, user flow & validation reports", url: "https://murugeshmarvel.github.io/Smart-ClinSAP-Doc/#overview" },
+    ],
+    flow: [
+      { step: "Protocol PDF", detail: "Endpoints, estimands & study design" },
+      { step: "CDISC USDM", detail: "Structured digital study definitions" },
+      { step: "SADM (“USDM Sibling”)", detail: "ICH E9(R1) · TransCelerate · CDISC eSAP & AC/DC" },
+      { step: "Orchestration KG", detail: "100 Protocol–SAP pairs · >15k nodes & 25k edges" },
+      { step: "SAP + SAS / R", detail: "Reviewer-ready SAP & zero-touch scripts" },
+    ],
     problem:
-      "Clinical data has to be identified and aligned to standards before anything downstream can use it. Doing that by hand is slow, varies between studies and relies on scarce standards specialists.",
+      "Drafting a complex Statistical Analysis Plan (SAP) typically stalls clinical milestones for 4 to 12 weeks because study definitions sit in unstructured protocol prose while analytical execution logic must be reconstructed manually by biostatisticians and programmers.",
     did: [
-      "Led the team across first-place finishes in 2025 and 2026, taking ideas from concept to working, production-quality tools.",
-      "Grounded the design in CDISC Biomedical Concepts, USDM and controlled clinical terminologies.",
-      "Defined the clinical validation logic and built Python prototypes so subject-matter expertise and engineering moved together.",
+      "Extracted clinical protocols directly into CDISC USDM and mapped designs to the CDISC eSAP & AC/DC framework via SADM (Study Analysis Definition Model — “The USDM Sibling”), uniting ICH E9(R1) and TransCelerate SAP conventions into machine-readable rules.",
+      "Powered protocol-to-statistical translation with a custom Orchestration Knowledge Graph built across 100 historical Protocol-to-SAP pairs (>15,000 nodes and 25,000 edges), optimized for complex oncology endpoints.",
+      "Built an agentic pipeline that simultaneously generates reviewer-ready SAP documents and executable SAS and R scripts with full traceability.",
     ],
     impact:
-      "Recognised with first place two years running by the organisation that sets clinical data standards.",
-    stack: ["CDISC Biomedical Concepts", "USDM", "Clinical data identification", "LLM / SLM reasoning", "Python"],
+      "Awarded 1st Place in the 2026 CDISC AI Innovation Challenge (securing consecutive wins in 2025 and 2026), transforming months of manual drafting into days of GCP-ready review.",
+    stack: ["CDISC USDM", "SADM", "CDISC eSAP & AC/DC", "ICH E9(R1)", "Orchestration Knowledge Graph", "SAS & R Generation", "Agentic AI", "Python"],
+  },
+  sbc: {
+    wide: true,
+    tag: "1st place · CDISC AI Innovation Challenge 2025 (Use Case 2: BC Acceleration)",
+    title: "Smart Biomedical Concepts Suite — “The Golden Thread”",
+    metrics: [
+      { val: "60–70%", lbl: "Faster study start-up" },
+      { val: ">90%", lbl: "Initial MedDRA / LOINC / WHODrug accuracy" },
+      { val: "40–50 hrs", lbl: "Manual build saved per study" },
+      { val: "Up to 90%", lbl: "Fewer audit traceability queries" },
+    ],
+    links: [
+      { label: "CDISC COSMoS & BC Repository", url: "https://github.com/cdisc-org/COSMoS" },
+      { label: "CDISC 360i & Data4Knowledge (D4K)", url: "https://github.com/data4knowledge" },
+    ],
+    figures: [
+      {
+        tab: "Live Suite UI · INCMOR 0208-301",
+        src: "assets/img/sbc-suite-ui.jpg",
+        alt: "Smart Biomedical Concepts Suite interface showing BC_CM_VTE_PROPH mapping across SDTM, CDASHIG v2.3, predicate relationships, WHO Drug/MedDRA/LOINC, and EC x CM DQ logic",
+        caption: "End-to-end BC mapping for VTE Prophylaxis (INCMOR 0208-301, §6.6.7): a single Biomedical Concept (BC_CM_VTE_PROPH, NCIt C99632) drives SDTM CM Dataset Specialization, CDASHIG v2.3 horizontal log eCRF, variable predicates, external dictionary routing, and cross-domain (EC × CM) EDC query logic.",
+      },
+      {
+        tab: "4-Stage Agentic Pipeline",
+        src: "assets/img/sbc-pipeline.jpg",
+        alt: "4-stage architecture diagram: Protocol Ingestion & Routing, Semantic Mapping, Knowledge Grounding, and Data Generation",
+        caption: "Four-stage architecture combining LLM ingestion routing, dual-prompt clinical entity extraction, LM embeddings + custom SDTM Knowledge Graph grounding, and conformant ODM-XML / aCRF / DQ check generation.",
+      },
+    ],
+    problem:
+      "As clinical trial data moves from unstructured Protocol text through CDASH, SDTM and ADaM, its origin story is frequently lost — creating a manual “Interpretation Gap”, semantic drift across legacy sponsor standards, and regulatory risk.",
+    did: [
+      "Operationalized CDISC Biomedical Concepts (BCs) as the standards-agnostic “Atomic Unit of Truth”, decoupling clinical intent from rigid downstream implementation structures.",
+      "Designed a 4-stage agentic pipeline pairing dual-prompt semantic extraction with custom LM embeddings and an SDTM Knowledge Graph to route entities across CDASH, SDTM, MedDRA, WHODrug and LOINC (>90% pre-review accuracy).",
+      "Automated downstream ODM-XML eCRF specifications, mock aCRF forms and cross-domain executable Data Quality (DQ) validation rules (such as flagging missing concomitant VTE prophylaxis during lenalidomide exposure).",
+    ],
+    impact:
+      "Won 1st Place in the 2025 CDISC AI Innovation Challenge (Biomedical Concept Acceleration) and featured in Session SESS – 22 at the SCDM 2026 India Annual Conference.",
+    stack: ["CDISC Biomedical Concepts", "COSMoS & 360i", "CDASHIG v2.3", "SDTMIG v3.2", "ODM-XML", "MedDRA · WHODrug · LOINC", "Knowledge graphs", "Python"],
   },
   pipeline: {
     tag: "Flagship system · Protocol digitisation",
@@ -105,32 +162,47 @@ const CASES = {
     stack: ["USDM v4.0", "ICH E9(R1)", "Knowledge-graph schema", "NCI Thesaurus", "JSON"],
   },
   thread: {
-    tag: "SCDM AI Hackathon · Proof of concept",
-    title: "The Golden Thread: tag a protocol once, trace every change",
+    wide: true,
+    tag: "SCDM Accelerator Hackathon · Theme 01: Connected Clinical Development Data Fabric",
+    title: "The CxBCs: Tag Once, Trace Everywhere",
+    metrics: [
+      { val: "76%", lbl: "Protocols with ≥1 substantial amendment" },
+      { val: "7 Properties", lbl: "Proposed CDISC BC extensions" },
+      { val: "3 Lenses", lbl: "CRF, DQ & RBQM Function Ontologies" },
+      { val: "100%", lbl: "Quote verification pass rate on 149-pp PoC" },
+    ],
+    flow: [
+      { step: "Protocol §5.1, p.48", detail: "“Negative serum pregnancy test, 10–14 days before Day 1”" },
+      { step: "CxBC BC-039", detail: "NCIt C64851 · timing, population, expected = Negative" },
+      { step: "CRF Lens", detail: "IT.LB.LBSPEC · CDASH R/C · ODM eCRF" },
+      { step: "DQ Lens", detail: "Check DQC-052 · Golden-tier time-window rule" },
+      { step: "RBQM Lens", detail: "CTQ → KRI-PREG-01 (% dosing visits without valid test)" },
+    ],
     problem:
-      "A protocol and everything derived from it (forms, risk indicators, data checks) live in different systems with no shared identifier. When an amendment lands, someone has to re-read the protocol to find what it invalidates, and that work is neither recorded nor repeatable.",
+      "Every trial function reads the same protocol yet rebuilds an isolated slice of it. With 76% of protocols requiring at least one substantial amendment (Tufts CSDD, 2024), flat concept lists omit who a measurement applies to, visit windows, conditional triggers and safety criticality — forcing error-prone manual hunts across CRFs, edit checks and RBQM plans.",
     did: [
-      "Extracted contextual biomedical concepts once, each with a verbatim source quote that is checked against the protocol text.",
-      "Coded every concept against four dictionaries (NCIt, LOINC, MedDRA and WHODrug) with category-aware matching.",
-      "Drove risk assessment, eCRF generation and data quality checks from the same concept layer, with forward and backward traceability.",
+      "Proposed Contextual Biomedical Concepts (CxBCs) — retaining the core CDISC BC unchanged while extending it with Population, Timing, Condition, Expected Values, Criticality, typed Links (requiredBefore, dependsOn) and verbatim sentence-level Source lineage.",
+      "Designed sponsor-extensible Function Ontology Lenses (CRF, DQ and RBQM lenses) that project CxBC “bags” through sponsor form libraries, 22 edit-check archetypes, CTQ rules and KRI/QTL thresholds.",
+      "Exposed the versioned CxBC library and lenses via a read-only MCP server, with governed Precision, Recall, F1 and reviewer-acceptance scoring against hand-annotated gold sets.",
+      "Coded concepts across NCIt, LOINC, MedDRA and WHODrug with forward and backward amendment impact diffing.",
     ],
     impact:
-      "On a real 149-page Phase 1/2 vaccine protocol: 209 concepts, 312 evidence-backed links and a 100% quote verification pass rate. The risk assessment run produced 9 critical-to-quality factors, 15 scored risks and 9 key risk indicators, each citing the concepts it rests on.",
-    stack: ["Contextual Biomedical Concepts", "NCIt", "LOINC", "MedDRA", "WHODrug", "RBQM", "eCRF", "Python"],
+      "Validated on a 149-page Phase 1/2 vaccine protocol (209 concepts, 312 evidence-backed links, 100% quote verification pass rate, 9 CTQs, 15 scored risks and 9 KRIs) and extended onto oncology study INCMOR-0208-301 for the SCDM Accelerator Hackathon.",
+    stack: ["Contextual Biomedical Concepts (CxBC)", "Function Ontology Lenses", "Model Context Protocol (MCP)", "NCIt · LOINC · MedDRA · WHODrug", "RBQM (CTQ / KRI / QTL)", "ODM-XML", "Python"],
   },
   kg: {
     tag: "Knowledge representation",
     title: "Multi-ontology biomedical knowledge graph",
     problem:
-      "Clinical concepts are spread across SNOMED CT, MedDRA, UMLS and other vocabularies. An AI system that cannot link them makes mistakes a clinician would not.",
+      "Clinical concepts are spread across SNOMED CT, MedDRA, UMLS, LOINC, WHODrug and CDISC Biomedical Concepts. An AI system that cannot link them makes mistakes a clinician would not.",
     did: [
-      "Architected foundational biomedical knowledge graphs for a clinical AI platform.",
-      "Reconciled concepts across SNOMED CT, UMLS and MedDRA into one connected layer.",
-      "Applied pharmacology knowledge to mappings that purely lexical matching gets wrong.",
+      "Architected foundational biomedical knowledge graphs for clinical AI and agentic platforms.",
+      "Reconciled concepts across SNOMED CT, UMLS, MedDRA, LOINC and WHODrug into one connected reasoning layer.",
+      "Applied pharmacology knowledge to cross-vocabulary mappings that purely lexical matching gets wrong.",
     ],
     impact:
-      "Gives downstream AI and agentic systems a clinically grounded way to reason across vocabularies.",
-    stack: ["SNOMED CT", "UMLS", "MedDRA", "LOINC", "DisGeNET", "KEGG", "Graph modelling", "Python"],
+      "Gives downstream AI and agentic systems across Smart BC Suite and Smart ClinSAP a clinically grounded substrate to reason across vocabularies.",
+    stack: ["SNOMED CT", "UMLS", "MedDRA", "WHODrug", "LOINC", "DisGeNET", "KEGG", "Graph modelling", "Python"],
   },
   agentic: {
     tag: "Agentic systems",
@@ -139,24 +211,24 @@ const CASES = {
       "Finding anomalies in trial data takes medical judgement: knowing which values, combinations or timings are clinically implausible.",
     did: [
       "Designed clinical logic pipelines for the Smart Biomedical Concepts Suite, winner of an internal Saama hackathon in 2025.",
-      "That suite became a foundational component of Saama's first agentic framework, for data anomaly detection.",
+      "Paired cross-domain biomedical concept predicates (such as EC × CM exposure vs. mandatory prophylaxis checks) with constrained agentic reasoning in Saama's first data anomaly detection framework.",
     ],
     impact:
       "Made clinical reasoning a reusable building block that AI agents can call, instead of rules hard-coded for each study.",
-    stack: ["Agentic frameworks", "Clinical rules", "Knowledge graphs", "LLM / SLM", "Python"],
+    stack: ["Agentic frameworks", "CDISC Biomedical Concepts", "Cross-domain DQ logic", "Knowledge graphs", "LLM / SLM", "Python"],
   },
   golden: {
-    tag: "Model evaluation",
-    title: "Golden datasets and clinical validation",
+    tag: "Model evaluation & governance",
+    title: "Golden datasets and governed clinical validation",
     problem:
-      "A clinical model that is mostly right can still be unsafe. Teams need trustworthy ground truth and expert review to know when a model is ready.",
+      "Direct-LLM outputs produce untraceable free text, and a clinical model that is mostly right can still be unsafe. Teams need trustworthy ground truth and step-level scoring to know when a pipeline is ready.",
     did: [
-      "Created golden datasets for training and testing in-house models.",
-      "Reviewed model output by hand against strict clinical accuracy standards.",
+      "Created hand-annotated golden datasets across Biomedical Concepts, context properties, typed links and protocol-to-SAP mappings.",
+      "Defined Precision, Recall, F1 and RBQM reviewer-acceptance harnesses to score prompt, ontology and model iterations under governed guardrails.",
     ],
     impact:
-      "Gave the team a clinically sound benchmark, so improvements could be measured rather than assumed.",
-    stack: ["LLM evaluation", "Dataset curation", "Clinical review", "MedDRA", "SNOMED CT", "Python"],
+      "Gave engineering and clinical teams measurable, auditable accuracy gates rather than unverified free-text outputs.",
+    stack: ["Golden datasets", "Precision / Recall / F1 harnesses", "Clinical review", "MedDRA & SNOMED CT", "Python"],
   },
 };
 
@@ -165,20 +237,39 @@ const CASES = {
    ========================================================== */
 const SKILLS = {
   ai: {
-    key: ["CDISC USDM", "CDISC Biomedical Concepts (BC)", "Biomedical Knowledge Graphs", "Agentic AI Frameworks", "LLM / SLM Clinical Validation", "Golden Dataset Curation"],
-    rest: ["SNOMED CT", "UMLS", "MedDRA", "LOINC Mapping", "DisGeNET", "KEGG", "Clinical Logic Pipelines", "Digital Data Flow (DDF)", "Python"],
+    key: [
+      "CDISC USDM & SADM",
+      "CDISC Biomedical Concepts (BC & CxBC)",
+      "Biomedical & Orchestration Knowledge Graphs",
+      "Agentic AI Frameworks",
+      "Function Ontology Lenses (CRF / DQ / RBQM)",
+      "Golden Dataset & F1 Scoring Harnesses",
+    ],
+    rest: [
+      "CDISC eSAP & AC/DC",
+      "ICH E9(R1) Estimands",
+      "SNOMED CT",
+      "UMLS",
+      "MedDRA",
+      "WHODrug",
+      "LOINC Mapping",
+      "ODM-XML & Define-XML",
+      "Model Context Protocol (MCP)",
+      "DisGeNET & KEGG",
+      "Digital Data Flow (DDF)",
+    ],
   },
   comp: {
-    key: ["Python", "R", "Structure-Based Drug Design", "Molecular Docking"],
-    rest: ["Schrödinger Suite", "ADMET Analysis", "Automated Logic Pipelines", "Rapid UI Prototyping", "ImageJ", "GraphPad Prism"],
+    key: ["Python", "R", "SAS / R Analytical Automation", "Structure-Based Drug Design", "Molecular Docking"],
+    rest: ["Schrödinger Suite", "ADMET Analysis", "Executable DQ Rule Generation", "Rapid UI Prototyping", "ImageJ", "GraphPad Prism"],
   },
   lab: {
     key: ["High-Throughput Screening (HTS)", "iPSC-Derived Human Dopaminergic Neurons", "Confocal & Super-Resolution Microscopy", "HPLC-MS (TOF)"],
     rest: ["Stem Cell Differentiation", "Primary & Immortalised Cell Lines", "Live-Cell Imaging", "siRNA Knockdown", "Plasmid Amplification & Transfection", "qPCR / PCR", "Western Blot", "ELISA", "Flow Cytometry", "LC-MS & Chromatography", "Liquid Handling Systems", "Hepatocyte Toxicology (LDH)"],
   },
   lead: {
-    key: ["0 → 1 Clinical Product Leadership", "2× CDISC Challenge Team Lead", "Research Laboratory Management"],
-    rest: ["Cross-Functional SME Bridging", "GLP Documentation", "EU-OSHA Compliance", "Clinical Trial Validation", "Oracle Procurement & Operations", "MSc Supervision & Mentorship", "Clinical Trials Operations (Johns Hopkins)"],
+    key: ["0 → 1 Clinical Product Leadership", "2× CDISC Challenge Winner", "SCDM 2026 Conference Speaker", "Research Laboratory Management"],
+    rest: ["Cross-Functional SME Bridging", "Quality by Design (QbD) & RBQM", "GLP Documentation", "EU-OSHA Compliance", "Clinical Trial Validation", "Oracle Procurement & Operations", "MSc Supervision & Mentorship", "Clinical Trials Operations (Johns Hopkins)"],
   },
 };
 
@@ -281,19 +372,94 @@ const PATHWAY = {
 
   /* ---------- Case study drawers ---------- */
   const caseModal = $("#caseModal");
+  const casePanel = $(".modal__panel", caseModal);
   $$("[data-case]").forEach((card) =>
     card.addEventListener("click", () => {
       const c = CASES[card.dataset.case];
       if (!c) return;
+      casePanel.classList.toggle("modal__panel--wide", !!c.wide);
+
+      const metricsHtml = c.metrics
+        ? `<dl class="case__metrics">${c.metrics
+            .map((m) => `<div><dt>${m.val}</dt><dd>${m.lbl}</dd></div>`)
+            .join("")}</dl>`
+        : "";
+
+      const linksHtml = c.links
+        ? `<div class="case__links">${c.links
+            .map(
+              (l) =>
+                `<a class="btn ${l.primary ? "btn--primary" : "btn--ghost"} btn--sm" href="${l.url}" target="_blank" rel="noopener">${l.label}</a>`
+            )
+            .join("")}</div>`
+        : "";
+
+      const flowHtml = c.flow
+        ? `<div class="case__flow" aria-label="End-to-end architecture flow">${c.flow
+            .map(
+              (f, i) => `
+              <div class="case__step">
+                <span class="case__step-num">${String(i + 1).padStart(2, "0")}</span>
+                <b>${f.step}</b>
+                <span>${f.detail}</span>
+              </div>`
+            )
+            .join("")}</div>`
+        : "";
+
+      const figuresHtml = c.figures
+        ? `<div class="case__media">
+            ${
+              c.figures.length > 1
+                ? `<div class="case__ftabs" role="tablist" aria-label="Architecture views">${c.figures
+                    .map(
+                      (f, i) =>
+                        `<button role="tab" class="ptab ${i === 0 ? "is-active" : ""}" data-fig="${i}" aria-selected="${i === 0}">${f.tab}</button>`
+                    )
+                    .join("")}</div>`
+                : ""
+            }
+            <figure class="case__fig">
+              <a id="caseFigLink" href="${c.figures[0].src}" target="_blank" rel="noopener" title="Open full-resolution figure in new tab">
+                <img id="caseFigImg" src="${c.figures[0].src}" alt="${c.figures[0].alt}" loading="lazy" />
+              </a>
+              <figcaption id="caseFigCap">${c.figures[0].caption}</figcaption>
+            </figure>
+          </div>`
+        : "";
+
       $("#caseBody").innerHTML = `
         <span class="laurel-badge">${c.tag}</span>
         <h2 id="caseTitle">${c.title}</h2>
+        ${linksHtml}
+        ${metricsHtml}
+        ${figuresHtml}
+        ${flowHtml}
         <div class="case__grid">
           <div class="case__block"><h4>Clinical &amp; architectural challenge</h4><p>${c.problem}</p></div>
           <div class="case__block"><h4>Contribution</h4><ul>${c.did.map((d) => `<li>${d}</li>`).join("")}</ul></div>
           <div class="case__block"><h4>Outcome</h4><p>${c.impact}</p></div>
           <div class="case__block"><h4>Standards &amp; stack</h4><div class="case__stack">${c.stack.map((s) => `<span>${s}</span>`).join("")}</div></div>
         </div>`;
+
+      if (c.figures && c.figures.length > 1) {
+        $$("[data-fig]", $("#caseBody")).forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.fig);
+            const fig = c.figures[idx];
+            $("#caseFigImg").src = fig.src;
+            $("#caseFigImg").alt = fig.alt;
+            $("#caseFigLink").href = fig.src;
+            $("#caseFigCap").textContent = fig.caption;
+            $$("[data-fig]", $("#caseBody")).forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-selected", active);
+            });
+          })
+        );
+      }
+
       openModal(caseModal);
     })
   );
