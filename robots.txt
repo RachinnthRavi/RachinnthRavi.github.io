@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /assets/img/microscopy/
+Disallow: /assets/img/unpublished/
+
+Sitemap: https://rachinnth.com/sitemap.xml
