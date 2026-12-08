@@ -94,7 +94,7 @@ const CASES = {
   },
   sbc: {
     wide: true,
-    tag: "1st place · CDISC AI Innovation Challenge 2025 (Use Case 2: BC Acceleration)",
+    tag: "1st Place · CDISC AI Challenge 2025 & 1st Place Poster · SCDM 2026",
     title: "Smart Biomedical Concepts Suite — “The Golden Thread”",
     metrics: [
       { val: "60–70%", lbl: "Faster study start-up" },
@@ -119,6 +119,12 @@ const CASES = {
         alt: "4-stage architecture diagram: Protocol Ingestion & Routing, Semantic Mapping, Knowledge Grounding, and Data Generation",
         caption: "Four-stage architecture combining LLM ingestion routing, dual-prompt clinical entity extraction, LM embeddings + custom SDTM Knowledge Graph grounding, and conformant ODM-XML / aCRF / DQ check generation.",
       },
+      {
+        tab: "SCDM 2026 1st Place Poster",
+        src: "assets/img/scdm/golden-thread-poster-trophy.jpg",
+        alt: "Rachinnth Ravichandran holding the SCDM 2026 winner trophy with Saama Technologies colleagues in front of Poster #3: The Golden Thread",
+        caption: "Awarded 1st Place in the Poster Presentation at the SCDM 2026 India Annual Conference (Bengaluru) for Poster #3 — The Golden Thread: Automating End-to-End Traceability with Biomedical Concepts.",
+      },
     ],
     problem:
       "As clinical trial data moves from unstructured Protocol text through CDASH, SDTM and ADaM, its origin story is frequently lost — creating a manual “Interpretation Gap”, semantic drift across legacy sponsor standards, and regulatory risk.",
@@ -128,7 +134,7 @@ const CASES = {
       "Automated downstream ODM-XML eCRF specifications, mock aCRF forms and cross-domain executable Data Quality (DQ) validation rules (such as flagging missing concomitant VTE prophylaxis during lenalidomide exposure).",
     ],
     impact:
-      "Won 1st Place in the 2025 CDISC AI Innovation Challenge (Biomedical Concept Acceleration) and featured in Session SESS – 22 at the SCDM 2026 India Annual Conference.",
+      "Won 1st Place in the 2025 CDISC AI Innovation Challenge (Use Case 2: Biomedical Concept Acceleration), won 1st Place in the Poster Presentation (Poster #3) at the SCDM 2026 India Annual Conference, and featured on stage in Session SESS – 22 in Bengaluru.",
     stack: ["CDISC Biomedical Concepts", "COSMoS & 360i", "CDASHIG v2.3", "SDTMIG v3.2", "ODM-XML", "MedDRA · WHODrug · LOINC", "Knowledge graphs", "Python"],
   },
   pipeline: {
@@ -163,13 +169,21 @@ const CASES = {
   },
   thread: {
     wide: true,
-    tag: "SCDM Accelerator Hackathon · Theme 01: Connected Clinical Development Data Fabric",
+    tag: "Innovation Excellence Award · SCDM Accelerator Hackathon 2026 (Theme 01: Connected Data Fabric)",
     title: "The CxBCs: Tag Once, Trace Everywhere",
     metrics: [
       { val: "76%", lbl: "Protocols with ≥1 substantial amendment" },
       { val: "7 Properties", lbl: "Proposed CDISC BC extensions" },
       { val: "3 Lenses", lbl: "CRF, DQ & RBQM Function Ontologies" },
       { val: "100%", lbl: "Quote verification pass rate on 149-pp PoC" },
+    ],
+    figures: [
+      {
+        tab: "SCDM 2026 Hackathon Winners",
+        src: "assets/img/scdm/hackathon-winners-stage.jpg",
+        alt: "SCDM Accelerator Hackathon 2026 Industry and Academia Winners on stage featuring CxBC: Tag Once, Trace Everywhere",
+        caption: "Honored on stage with the Innovation Excellence Award at the SCDM 2026 Accelerator Hackathon in Bengaluru for CxBC: Tag Once, Trace Everywhere (Saama Technologies).",
+      },
     ],
     flow: [
       { step: "Protocol §5.1, p.48", detail: "“Negative serum pregnancy test, 10–14 days before Day 1”" },
@@ -187,7 +201,7 @@ const CASES = {
       "Coded concepts across NCIt, LOINC, MedDRA and WHODrug with forward and backward amendment impact diffing.",
     ],
     impact:
-      "Validated on a 149-page Phase 1/2 vaccine protocol (209 concepts, 312 evidence-backed links, 100% quote verification pass rate, 9 CTQs, 15 scored risks and 9 KRIs) and extended onto oncology study INCMOR-0208-301 for the SCDM Accelerator Hackathon.",
+      "Won the Innovation Excellence Award at the SCDM 2026 Accelerator Hackathon in Bengaluru. Validated on a 149-page Phase 1/2 vaccine protocol (209 concepts, 312 evidence-backed links, 100% quote verification pass rate, 9 CTQs, 15 scored risks and 9 KRIs) and extended onto oncology study INCMOR-0208-301.",
     stack: ["Contextual Biomedical Concepts (CxBC)", "Function Ontology Lenses", "Model Context Protocol (MCP)", "NCIt · LOINC · MedDRA · WHODrug", "RBQM (CTQ / KRI / QTL)", "ODM-XML", "Python"],
   },
   kg: {
@@ -268,7 +282,7 @@ const SKILLS = {
     rest: ["Stem Cell Differentiation", "Primary & Immortalised Cell Lines", "Live-Cell Imaging", "siRNA Knockdown", "Plasmid Amplification & Transfection", "qPCR / PCR", "Western Blot", "ELISA", "Flow Cytometry", "LC-MS & Chromatography", "Liquid Handling Systems", "Hepatocyte Toxicology (LDH)"],
   },
   lead: {
-    key: ["0 → 1 Clinical Product Leadership", "2× CDISC Challenge Winner", "SCDM 2026 Conference Speaker", "Research Laboratory Management"],
+    key: ["0 → 1 Clinical Product Leadership", "2× CDISC Challenge Winner", "2× SCDM 2026 Award Winner & Speaker", "Research Laboratory Management"],
     rest: ["Cross-Functional SME Bridging", "Quality by Design (QbD) & RBQM", "GLP Documentation", "EU-OSHA Compliance", "Clinical Trial Validation", "Oracle Procurement & Operations", "MSc Supervision & Mentorship", "Clinical Trials Operations (Johns Hopkins)"],
   },
 };
@@ -583,6 +597,110 @@ const PATHWAY = {
     });
   }
 
+  /* ---------- SCDM 2026 Conference Photo Lightbox ---------- */
+  const SCDM_PHOTOS = [
+    {
+      tab: "1st Place Poster",
+      tag: "1st Place · Poster Awards · SCDM 2026",
+      title: "Receiving 1st Place in the Poster Presentation",
+      src: "assets/img/scdm/poster-award-stage.jpg",
+      alt: "Rachinnth Ravichandran on stage receiving 1st Place in the Poster Presentation for Poster #3 at SCDM 2026 Bengaluru",
+      caption:
+        "Receiving 1st Place at the SCDM 2026 India Annual Conference Awards Ceremony in Bengaluru for Poster #3 — The Golden Thread: Automating End-to-End Traceability with Biomedical Concepts.",
+    },
+    {
+      tab: "Hackathon Winners",
+      tag: "Innovation Excellence Award · SCDM Accelerator Hackathon 2026",
+      title: "SCDM Accelerator Hackathon 2026 — Innovation Excellence Award",
+      src: "assets/img/scdm/hackathon-winners-stage.jpg",
+      alt: "SCDM Accelerator Hackathon 2026 Industry and Academia Winners on stage featuring CxBC: Tag Once, Trace Everywhere by Saama Technologies",
+      caption:
+        "On stage at the SCDM 2026 India Annual Conference as Innovation Excellence Award winners for The CxBCs: Tag Once, Trace Everywhere (Theme 01: Connected Clinical Development Data Fabric).",
+    },
+    {
+      tab: "Poster #3 & Trophy",
+      tag: "Poster #3 · SCDM 2026 India Annual Conference",
+      title: "The Golden Thread Poster Display & Winner Trophy",
+      src: "assets/img/scdm/golden-thread-poster-trophy.jpg",
+      alt: "Rachinnth holding the SCDM 2026 winner trophy with Saama Technologies colleagues in front of Poster #3: The Golden Thread",
+      caption:
+        "With Saama Technologies colleagues holding the SCDM 2026 award trophy in front of Poster #3 — The Golden Thread: Automating End-to-End Traceability with Biomedical Concepts.",
+    },
+    {
+      tab: "Conference Backdrop",
+      tag: "3 – 5 December 2026 · Bengaluru, India",
+      title: "Saama Leadership & Research Team at SCDM 2026",
+      src: "assets/img/scdm/team-trophy-backdrop.jpg",
+      alt: "Saama Technologies team with the SCDM 2026 award trophy at the SCDM 2026 India Annual Conference backdrop",
+      caption:
+        "Celebrating both SCDM 2026 awards with Saama Technologies colleagues at the SCDM 2026 India Annual Conference in Bengaluru.",
+    },
+    {
+      tab: "Saama Research",
+      tag: "SCDM 2026 · Bengaluru, India",
+      title: "Saama Research & Engineering Team",
+      src: "assets/img/scdm/saama-research-team.jpg",
+      alt: "Rachinnth Ravichandran with Saama Research colleagues in the SCDM 2026 conference hall",
+      caption:
+        "With core Saama Research engineering colleagues across the Biomedical Concepts, CxBC, and clinical data fabric tracks in Bengaluru.",
+    },
+    {
+      tab: "Bengaluru Delegation",
+      tag: "SCDM 2026 · Bengaluru, India",
+      title: "Colleagues & Clinical Data Peers at SCDM 2026",
+      src: "assets/img/scdm/conference-delegates-group.jpg",
+      alt: "Group photograph with colleagues and delegates at the SCDM 2026 India Annual Conference",
+      caption:
+        "Connecting with colleagues and clinical data management leaders during the three-day SCDM 2026 India Annual Conference.",
+    },
+  ];
+
+  const scdmPhotoModal = $("#scdmPhotoModal");
+  let activeScdmIdx = 0;
+  const renderScdmPhoto = (idx) => {
+    const n = SCDM_PHOTOS.length;
+    activeScdmIdx = ((idx % n) + n) % n;
+    const p = SCDM_PHOTOS[activeScdmIdx];
+    $("#scdmPhotoBody").innerHTML = `
+      <div class="plate-modal__tabs" role="tablist" aria-label="SCDM 2026 photographs">
+        ${SCDM_PHOTOS.map(
+          (item, i) =>
+            `<button type="button" role="tab" class="ptab ${i === activeScdmIdx ? "is-active" : ""}" data-switch-scdm="${i}" aria-selected="${i === activeScdmIdx}">${item.tab}</button>`
+        ).join("")}
+      </div>
+      <span class="laurel-badge">${p.tag}</span>
+      <h2 id="scdmPhotoTitle">${p.title}</h2>
+      <div class="plate-modal__stage">
+        <img src="${p.src}" alt="${p.alt}" />
+      </div>
+      <p class="plate-modal__caption">${p.caption}</p>
+      <div class="plate-modal__foot">
+        <p class="plate-modal__credit">SCDM 2026 India Annual Conference · 3–5 December 2026 · Bengaluru, India.</p>
+        <div class="plate-modal__pager">
+          <button type="button" class="btn btn--ghost btn--sm" data-switch-scdm="${activeScdmIdx - 1}">Previous photo</button>
+          <button type="button" class="btn btn--ghost btn--sm" data-switch-scdm="${activeScdmIdx + 1}">Next photo</button>
+        </div>
+      </div>`;
+
+    $$("[data-switch-scdm]", $("#scdmPhotoBody")).forEach((btn) =>
+      btn.addEventListener("click", () => renderScdmPhoto(Number(btn.dataset.switchScdm)))
+    );
+  };
+
+  if (scdmPhotoModal) {
+    $$("[data-scdm-photo]").forEach((el) =>
+      el.addEventListener("click", () => {
+        renderScdmPhoto(Number(el.dataset.scdmPhoto) || 0);
+        openModal(scdmPhotoModal);
+      })
+    );
+    addEventListener("keydown", (e) => {
+      if (scdmPhotoModal.hidden) return;
+      if (e.key === "ArrowRight") renderScdmPhoto(activeScdmIdx + 1);
+      if (e.key === "ArrowLeft") renderScdmPhoto(activeScdmIdx - 1);
+    });
+  }
+
   /* ---------- Oxford Pathway SVG Animation ---------- */
   const svg = $("#psvg");
   const NS = "http://www.w3.org/2000/svg";
@@ -659,13 +777,13 @@ const PATHWAY = {
     $("#phText").textContent = PATHWAY[s].ph;
     $("#pTitle").textContent = PATHWAY[s].title;
     $("#pSteps").innerHTML = PATHWAY[s].steps.map((t) => `<li>${t}</li>`).join("");
-    $$(".ptab").forEach((b) => {
+    $$("#pathway .ptab").forEach((b) => {
       const on = b.dataset.state === s;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on);
     });
   };
-  $$(".ptab").forEach((b) => b.addEventListener("click", () => setState(b.dataset.state)));
+  $$("#pathway .ptab").forEach((b) => b.addEventListener("click", () => setState(b.dataset.state)));
   setState("healthy");
 
   if (!reduceMotion) {

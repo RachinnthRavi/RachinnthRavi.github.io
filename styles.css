@@ -1536,6 +1536,68 @@ p:last-child { margin-bottom: 0; }
   gap: 0.55rem;
 }
 
+/* ---------- SCDM 2026 Awards & Conference Gallery ---------- */
+.scdm-gallery {
+  margin-top: 1.35rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.scdm-photo {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.scdm-photo:hover {
+  border-color: var(--oxford);
+  transform: translateY(-2px);
+}
+.scdm-photo__btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--bg-stone);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.scdm-photo__btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s var(--ease);
+}
+.scdm-photo__btn img.scdm-photo__crop {
+  object-position: 44% 50%;
+}
+.scdm-photo:hover .scdm-photo__btn img {
+  transform: scale(1.02);
+}
+.scdm-photo figcaption {
+  padding: 0.72rem 0.95rem 0.8rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+}
+.scdm-photo figcaption b {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.scdm-photo figcaption span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.44;
+}
+
 /* ---------- Flagship Showcases ---------- */
 .flagship-grid {
   display: grid;
@@ -1731,6 +1793,7 @@ p:last-child { margin-bottom: 0; }
 
 @media (max-width: 1024px) {
   .scdm-grid { grid-template-columns: minmax(0, 1fr); }
+  .scdm-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flagship-grid { grid-template-columns: minmax(0, 1fr); }
   .case__metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1738,6 +1801,7 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 760px) {
   .scdm-card, .scdm-card__body, .flagship { padding: 1.2rem; }
   .scdm-card--session { padding: 0; }
+  .scdm-gallery { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
   .metric-row { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
   .case__metrics { grid-template-columns: minmax(0, 1fr); gap: 0.65rem; }
   .case__flow { grid-template-columns: minmax(0, 1fr); }
